@@ -8,12 +8,16 @@ import type { GalleryArtwork } from "@/types/home";
 
 interface ArtCarouselProps {
   artworks: readonly GalleryArtwork[];
+  ariaLabel?: string;
 }
 
 /**
  * Interactive Embla artwork carousel supporting swipe, buttons, and keyboard arrows.
  */
-export function ArtCarousel({ artworks }: ArtCarouselProps) {
+export function ArtCarousel({
+  artworks,
+  ariaLabel = "Explore our art carousel",
+}: ArtCarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: true,
@@ -61,7 +65,7 @@ export function ArtCarousel({ artworks }: ArtCarouselProps) {
     <div
       role="region"
       aria-roledescription="carousel"
-      aria-label="Explore our art carousel"
+      aria-label={ariaLabel}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
