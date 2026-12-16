@@ -1,13 +1,8 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ComponentProps } from "react";
+import Link from "next/link";
 
-type ButtonVariant = "solid" | "outline";
-type ButtonSize = "sm" | "md" | "lg";
-
-export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant;
-  size?: ButtonSize;
-  fullWidth?: boolean;
-}
+export type ButtonVariant = "solid" | "outline";
+export type ButtonSize = "sm" | "md" | "lg";
 
 const variantClasses: Record<ButtonVariant, string> = {
   solid: "bg-brand text-white border border-brand hover:bg-ink hover:border-ink",
@@ -22,6 +17,30 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 /**
+ * Shared Tailwind class builder for Button and LinkButton variants.
+ */
+export function getButtonClasses({
+  variant = "solid",
+  size = "md",
+  fullWidth = false,
+  className = "",
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  className?: string;
+}): string {
+  const widthClass = fullWidth ? "w-full" : "";
+  return `inline-flex items-center justify-center font-heading font-medium uppercase tracking-wider transition-colors duration-150 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${className}`.trim();
+}
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+}
+
+/**
  * Reusable action button supporting solid and outline variants.
  */
 export function Button({
@@ -33,12 +52,10 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const widthClass = fullWidth ? "w-full" : "";
-
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center font-heading font-medium uppercase tracking-wider transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${variantClasses[variant]} ${sizeClasses[size]} ${widthClass} ${className}`.trim()}
+      className={getButtonClasses({ variant, size, fullWidth, className })}
       {...props}
     >
       {children}
@@ -46,3 +63,31 @@ export function Button({
   );
 }
 
+export interface LinkButtonProps
+  extends Omit<ComponentProps<typeof Link>, "className"> {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+  className?: string;
+}
+
+/**
+ * Navigation link styled identically to Button.
+ */
+export function LinkButton({
+  variant = "solid",
+  size = "md",
+  fullWidth = false,
+  className = "",
+  children,
+  ...props
+}: LinkButtonProps) {
+  return (
+    <Link
+      className={getButtonClasses({ variant, size, fullWidth, className })}
+      {...props}
+    >
+      {children}
+    </Link>
+  );
+}
