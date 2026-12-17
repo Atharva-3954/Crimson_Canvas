@@ -1,18 +1,38 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PlaceholderPage } from "@/components/layout/PlaceholderPage";
+import { PageBanner } from "@/components/layout/PageBanner";
+import {
+  ShopCatalog,
+  ShopCatalogSkeleton,
+} from "@/components/shop/ShopCatalog";
+import type { RawSearchParams } from "@/types/shop";
 
 export const metadata: Metadata = {
-  title: "Shop | Crimson Canvas",
+  title: "Shop Paintings | Crimson Canvas",
+  description:
+    "Browse active original paintings by Crimson Canvas, search by title, filter by category, and sort by INR price.",
 };
 
-export default function ShopPage() {
-  return (
-    <PlaceholderPage
-      title="Shop Paintings"
-      subtitle="Browse original canvases and gallery editions (portfolio demo)."
-      breadcrumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
-      description="This placeholder page will host the filterable painting catalog with artwork cards and detail views in an upcoming step."
-    />
-  );
+interface ShopPageProps {
+  searchParams: Promise<RawSearchParams>;
 }
 
+export default function ShopPage({ searchParams }: ShopPageProps) {
+  return (
+    <>
+      <PageBanner
+        title="Shop Paintings"
+        subtitle="Browse available works, search by title, and filter by category or price."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Shop" }]}
+      />
+
+      <section className="bg-white py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Suspense fallback={<ShopCatalogSkeleton />}>
+            <ShopCatalog searchParams={searchParams} />
+          </Suspense>
+        </div>
+      </section>
+    </>
+  );
+}

@@ -28,32 +28,34 @@ export default function TeamPage() {
             subtitle="Sample team profiles with abstract emblems for portfolio preview."
           />
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TEAM_MEMBERS.map((member) => (
               <article
                 key={member.id}
-                className="min-w-0 border border-ink/10 bg-paper p-6 text-center transition-colors duration-200 hover:border-brand motion-reduce:transition-none sm:p-8"
+                className="flex min-w-0 flex-col justify-between border border-ink/10 bg-paper p-6 text-center transition-colors duration-200 hover:border-brand motion-reduce:transition-none"
               >
-                <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full border-2 border-brand/30 bg-white">
-                  <Image
-                    src={member.imageSrc}
-                    alt={member.imageAlt}
-                    fill
-                    sizes="112px"
-                    className="object-cover"
-                  />
-                </div>
+                <div>
+                  <div className="relative mx-auto h-28 w-28 overflow-hidden rounded-full border-2 border-brand/30 bg-white">
+                    <Image
+                      src={member.imageSrc}
+                      alt={member.imageAlt}
+                      fill
+                      sizes="112px"
+                      className="object-cover"
+                    />
+                  </div>
 
-                <h2 className="mt-5 font-heading text-xl font-bold uppercase tracking-wide text-ink">
-                  {member.name}
-                </h2>
-                <p className="mt-1 text-sm font-medium text-brand">
-                  {member.role}
-                </p>
+                  <h2 className="mt-5 font-heading text-xl font-bold uppercase tracking-wide text-ink">
+                    {member.name}
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-brand">
+                    {member.role}
+                  </p>
+                </div>
 
                 <ul
                   aria-label={`${member.name} social links`}
-                  className="mt-5 flex flex-wrap items-center justify-center gap-4 border-t border-ink/10 pt-4 text-xs uppercase tracking-wider text-ink/70"
+                  className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-t border-ink/10 pt-4 text-xs uppercase tracking-wider text-ink/70"
                 >
                   {member.socials.map((social) => (
                     <li key={social.label}>

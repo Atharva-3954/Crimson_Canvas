@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter, Oswald } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
@@ -34,7 +35,16 @@ export default function RootLayout({
       className={`${inter.variable} ${oswald.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-ink">
-        <Navbar />
+        <Suspense
+          fallback={
+            <header
+              aria-hidden="true"
+              className="sticky top-0 z-50 h-16 border-b border-white/10 bg-ink"
+            />
+          }
+        >
+          <Navbar />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
         <ScrollToTop />

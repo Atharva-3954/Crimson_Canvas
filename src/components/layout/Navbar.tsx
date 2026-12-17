@@ -2,25 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { NAV_ITEMS, isRouteActive } from "@/lib/navigation";
+import { MAX_SEARCH_LENGTH, buildShopUrl } from "@/lib/shop";
 
 /**
- * Sticky site header with desktop dropdowns and mobile drawer navigation.
+ * Sticky site header with desktop dropdowns, expandable shop search, and mobile drawer navigation.
  */
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [hoverMenu, setHoverMenu] = useState<string | null>(null);
   const [pinnedMenu, setPinnedMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [prevPathname, setPrevPathname] = useState(pathname);
 
   const navRef = useRef<HTMLElement | null>(null);
   const mobileButtonRef = useRef<HTMLButtonElement | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
+  const desktopSearchButtonRef = useRef<HTMLButtonElement | null>(null);
+  const mobileSearchButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -30,6 +37,7 @@ export function Navbar() {
     setMobileOpen(false);
     setPinnedMenu(null);
     setHoverMenu(null);
+    setSearchOpen(false);
   }
 
   useEffect(() => {
@@ -43,15 +51,31 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    if (searchOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [searchOpen]);
+
+  useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
       if (navRef.current && !navRef.current.contains(event.target as Node)) {
         setPinnedMenu(null);
         setHoverMenu(null);
+        setSearchOpen(false);
       }
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") {
+        return;
+      }
+
+      if (searchOpen) {
+        setSearchOpen(false);
+        const visibleTrigger = desktopSearchButtonRef.current?.offsetParent
+          ? desktopSearchButtonRef.current
+          : mobileSearchButtonRef.current;
+        visibleTrigger?.focus();
         return;
       }
 
@@ -75,7 +99,7 @@ export function Navbar() {
       document.removeEventListener("pointerdown", handlePointerDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [mobileOpen, pinnedMenu, hoverMenu]);
+  }, [mobileOpen, pinnedMenu, hoverMenu, searchOpen]);
 
   useEffect(() => {
     if (!mobileOpen) {
@@ -142,6 +166,21 @@ export function Navbar() {
     setPinnedMenu(null);
     setHoverMenu(null);
     setMobileOpen(false);
+    setSearchOpen(false);
+  };
+
+  const toggleSearch = () => {
+    setMobileOpen(false);
+    setPinnedMenu(null);
+    setHoverMenu(null);
+    setSearchOpen((open) => !open);
+  };
+
+  const handleSearchSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const targetUrl = buildShopUrl({ q: searchQuery });
+    closeAllMenus();
+    router.push(targetUrl);
   };
 
   const toggleMobileSection = (label: string) => {
@@ -170,7 +209,10 @@ export function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Main navigation" className="hidden md:flex md:items-center md:gap-7">
+        <nav
+          aria-label="Main navigation"
+          className="hidden md:flex md:items-center md:gap-7"
+        >
           {NAV_ITEMS.map((item) => {
             if (item.items && item.items.length > 0) {
               const isOpen =
@@ -266,12 +308,22 @@ export function Navbar() {
         {/* Desktop actions */}
         <div className="hidden md:flex md:items-center md:gap-4">
           <button
+            ref={desktopSearchButtonRef}
             type="button"
-            aria-label="Search (coming soon)"
-            title="Search (coming soon)"
-            className="cursor-pointer p-2 text-white/85 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            onClick={toggleSearch}
+            aria-expanded={searchOpen}
+            aria-controls="navbar-search-bar"
+            aria-label={searchOpen ? "Close search" : "Search paintings"}
+            title={searchOpen ? "Close search" : "Search paintings"}
+            className={`cursor-pointer p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              searchOpen ? "text-brand" : "text-white/85 hover:text-brand"
+            }`}
           >
-            <Search className="h-5 w-5" aria-hidden="true" />
+            {searchOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Search className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
           <Link
             href="/contact"
@@ -285,12 +337,22 @@ export function Navbar() {
         {/* Mobile controls */}
         <div className="flex items-center gap-2 md:hidden">
           <button
+            ref={mobileSearchButtonRef}
             type="button"
-            aria-label="Search (coming soon)"
-            title="Search (coming soon)"
-            className="cursor-pointer p-2 text-white/85 transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            onClick={toggleSearch}
+            aria-expanded={searchOpen}
+            aria-controls="navbar-search-bar"
+            aria-label={searchOpen ? "Close search" : "Search paintings"}
+            title={searchOpen ? "Close search" : "Search paintings"}
+            className={`cursor-pointer p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              searchOpen ? "text-brand" : "text-white/85 hover:text-brand"
+            }`}
           >
-            <Search className="h-5 w-5" aria-hidden="true" />
+            {searchOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Search className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
           <button
             ref={mobileButtonRef}
@@ -298,7 +360,10 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            onClick={() => setMobileOpen((open) => !open)}
+            onClick={() => {
+              setSearchOpen(false);
+              setMobileOpen((open) => !open);
+            }}
             className="cursor-pointer p-2 text-white transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {mobileOpen ? (
@@ -309,6 +374,41 @@ export function Navbar() {
           </button>
         </div>
       </div>
+
+      {/* Expandable shop search bar */}
+      {searchOpen ? (
+        <div
+          id="navbar-search-bar"
+          className="border-t border-white/10 bg-black/95 px-4 py-3 sm:px-6"
+        >
+          <form
+            onSubmit={handleSearchSubmit}
+            role="search"
+            aria-label="Search shop paintings"
+            className="mx-auto flex max-w-6xl items-center gap-2"
+          >
+            <label htmlFor="navbar-search-input" className="sr-only">
+              Search paintings by title
+            </label>
+            <input
+              ref={searchInputRef}
+              id="navbar-search-input"
+              type="search"
+              maxLength={MAX_SEARCH_LENGTH}
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder="Search paintings by title..."
+              className="min-w-0 flex-1 border border-white/20 bg-ink px-3.5 py-2 text-sm text-white placeholder:text-white/50 focus:border-brand focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="cursor-pointer border border-brand bg-brand px-4 py-2 font-heading text-xs font-medium uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white hover:text-ink"
+            >
+              Search
+            </button>
+          </form>
+        </div>
+      ) : null}
 
       {/* Mobile drawer */}
       {mobileOpen ? (
@@ -407,4 +507,3 @@ export function Navbar() {
     </header>
   );
 }
-

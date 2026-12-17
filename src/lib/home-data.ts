@@ -14,7 +14,7 @@ export const HERO_CONTENT: HeroContent = {
     "Bold brushwork, rich pigment, and contemporary canvases crafted to anchor quiet spaces.",
   ctaLabel: "Our Services",
   ctaHref: "/services",
-  imageSrc: "/images/hero-painting.png",
+  imageSrc: "/images/hero-painting.jpg",
   imageAlt:
     "Abstract crimson, charcoal, and ivory layered canvas painting in the studio",
   socialLinks: SOCIAL_LINKS,
