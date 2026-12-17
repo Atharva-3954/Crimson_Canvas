@@ -3,14 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  AlertCircle,
-  ArrowLeft,
-  Heart,
-  ShoppingBag,
-} from "lucide-react";
+import { AlertCircle, ArrowLeft } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
-import { Button, getButtonClasses } from "@/components/ui/Button";
+import { ProductActions } from "@/components/shop/ProductActions";
+import { getButtonClasses } from "@/components/ui/Button";
 import { formatPriceInr } from "@/lib/format";
 import { getActiveProductBySlug } from "@/lib/products";
 
@@ -197,32 +193,11 @@ async function ProductDetailContent({ params }: ProductPageProps) {
                 </dl>
               ) : null}
 
-              <div className="space-y-3 pt-2">
-                <div className="flex flex-wrap gap-3">
-                  <Button
-                    type="button"
-                    disabled
-                    title="Cart functionality will be added in a later step"
-                    className="gap-2"
-                  >
-                    <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                    Add to Cart
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    disabled
-                    title="Wishlist functionality is visual only for now"
-                    className="gap-2"
-                  >
-                    <Heart className="h-4 w-4" aria-hidden="true" />
-                    Wishlist
-                  </Button>
-                </div>
-                <p className="text-xs text-ink/60">
-                  Cart and wishlist buttons are disabled previews for this step.
-                </p>
-              </div>
+              <ProductActions
+                productId={product.id}
+                productTitle={product.title}
+                stock={product.stock}
+              />
             </div>
           </div>
         </div>

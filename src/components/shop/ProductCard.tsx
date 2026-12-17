@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ProductActions } from "@/components/shop/ProductActions";
 import { formatPriceInr } from "@/lib/format";
 import type { ShopProductCardItem } from "@/types/shop";
 
@@ -8,13 +9,13 @@ interface ProductCardProps {
 }
 
 /**
- * Gallery shop card displaying painting preview, category, title, INR price, and sold-out badge.
+ * Gallery shop card displaying painting preview, category, title, INR price, sold-out badge, and cart/wishlist actions.
  */
 export function ProductCard({ product }: ProductCardProps) {
   const isSoldOut = product.stock <= 0;
 
   return (
-    <article className="group min-w-0 border border-ink/10 bg-white transition-colors duration-200 hover:border-brand motion-reduce:transition-none">
+    <article className="group flex min-w-0 flex-col justify-between border border-ink/10 bg-white transition-colors duration-200 hover:border-brand motion-reduce:transition-none">
       <Link
         href={`/shop/${product.slug}`}
         className="block focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
@@ -47,6 +48,13 @@ export function ProductCard({ product }: ProductCardProps) {
           </p>
         </div>
       </Link>
+
+      <ProductActions
+        productId={product.id}
+        productTitle={product.title}
+        stock={product.stock}
+        compact
+      />
     </article>
   );
 }

@@ -21,6 +21,7 @@ export const NAV_ITEMS: readonly NavItem[] = [
     label: "Shop",
     items: [
       { label: "Products", href: "/shop" },
+      { label: "Wishlist", href: "/wishlist" },
       { label: "Cart", href: "/cart" },
       { label: "Checkout", href: "/checkout" },
     ],

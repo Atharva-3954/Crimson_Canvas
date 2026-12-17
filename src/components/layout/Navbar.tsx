@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { NAV_ITEMS, isRouteActive } from "@/lib/navigation";
 import { MAX_SEARCH_LENGTH, buildShopUrl } from "@/lib/shop";
+import { useCartStore } from "@/lib/store/useCartStore";
+import { useWishlistStore } from "@/lib/store/useWishlistStore";
 
 /**
- * Sticky site header with desktop dropdowns, expandable shop search, and mobile drawer navigation.
+ * Sticky site header with desktop dropdowns, expandable shop search, cart/wishlist counts, and mobile drawer navigation.
  */
 export function Navbar() {
   const pathname = usePathname();
@@ -22,6 +24,16 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [prevPathname, setPrevPathname] = useState(pathname);
+
+  const cartItems = useCartStore((state) => state.items);
+  const cartHydrated = useCartStore((state) => state.hasHydrated);
+  const wishlistIds = useWishlistStore((state) => state.productIds);
+  const wishlistHydrated = useWishlistStore((state) => state.hasHydrated);
+
+  const cartCount = cartHydrated
+    ? cartItems.reduce((sum, item) => sum + item.quantity, 0)
+    : 0;
+  const wishlistCount = wishlistHydrated ? wishlistIds.length : 0;
 
   const navRef = useRef<HTMLElement | null>(null);
   const mobileButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -306,7 +318,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop actions */}
-        <div className="hidden md:flex md:items-center md:gap-4">
+        <div className="hidden md:flex md:items-center md:gap-2.5">
           <button
             ref={desktopSearchButtonRef}
             type="button"
@@ -325,6 +337,45 @@ export function Navbar() {
               <Search className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
+
+          <Link
+            href="/wishlist"
+            onClick={closeAllMenus}
+            aria-label={`Wishlist (${wishlistCount} items)`}
+            title="Wishlist"
+            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              isRouteActive(pathname, "/wishlist")
+                ? "text-brand"
+                : "text-white/85 hover:text-brand"
+            }`}
+          >
+            <Heart className="h-5 w-5" aria-hidden="true" />
+            {wishlistCount > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                {wishlistCount}
+              </span>
+            ) : null}
+          </Link>
+
+          <Link
+            href="/cart"
+            onClick={closeAllMenus}
+            aria-label={`Cart (${cartCount} items)`}
+            title="Cart"
+            className={`relative mr-1.5 p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              isRouteActive(pathname, "/cart")
+                ? "text-brand"
+                : "text-white/85 hover:text-brand"
+            }`}
+          >
+            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+            {cartCount > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                {cartCount}
+              </span>
+            ) : null}
+          </Link>
+
           <Link
             href="/contact"
             onClick={closeAllMenus}
@@ -335,7 +386,7 @@ export function Navbar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-1 md:hidden">
           <button
             ref={mobileSearchButtonRef}
             type="button"
@@ -354,6 +405,43 @@ export function Navbar() {
               <Search className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
+
+          <Link
+            href="/wishlist"
+            onClick={closeAllMenus}
+            aria-label={`Wishlist (${wishlistCount} items)`}
+            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              isRouteActive(pathname, "/wishlist")
+                ? "text-brand"
+                : "text-white/85 hover:text-brand"
+            }`}
+          >
+            <Heart className="h-5 w-5" aria-hidden="true" />
+            {wishlistCount > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                {wishlistCount}
+              </span>
+            ) : null}
+          </Link>
+
+          <Link
+            href="/cart"
+            onClick={closeAllMenus}
+            aria-label={`Cart (${cartCount} items)`}
+            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              isRouteActive(pathname, "/cart")
+                ? "text-brand"
+                : "text-white/85 hover:text-brand"
+            }`}
+          >
+            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+            {cartCount > 0 ? (
+              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                {cartCount}
+              </span>
+            ) : null}
+          </Link>
+
           <button
             ref={mobileButtonRef}
             type="button"
