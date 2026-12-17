@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Inter, Oswald } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { NavbarWrapper } from "@/components/layout/NavbarWrapper";
 import { ScrollToTop } from "@/components/layout/ScrollToTop";
 import "./globals.css";
 
@@ -43,7 +43,7 @@ export default function RootLayout({
             />
           }
         >
-          <Navbar />
+          <NavbarWrapper />
         </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />

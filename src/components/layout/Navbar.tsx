@@ -3,17 +3,33 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import {
+  ChevronDown,
+  Heart,
+  LogOut,
+  Menu,
+  Search,
+  ShoppingBag,
+  User,
+  X,
+} from "lucide-react";
 import { BrandMark } from "@/components/layout/BrandMark";
 import { NAV_ITEMS, isRouteActive } from "@/lib/navigation";
 import { MAX_SEARCH_LENGTH, buildShopUrl } from "@/lib/shop";
 import { useCartStore } from "@/lib/store/useCartStore";
 import { useWishlistStore } from "@/lib/store/useWishlistStore";
+import type { AuthUserSummary } from "@/types/auth";
+
+const ACCOUNT_MENU_KEY = "__account__";
+
+interface NavbarProps {
+  initialUser?: AuthUserSummary | null;
+}
 
 /**
- * Sticky site header with desktop dropdowns, expandable shop search, cart/wishlist counts, and mobile drawer navigation.
+ * Sticky site header with desktop dropdowns, search, cart/wishlist counts, auth menu, and mobile drawer.
  */
-export function Navbar() {
+export function Navbar({ initialUser = null }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
@@ -24,6 +40,12 @@ export function Navbar() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [prevPathname, setPrevPathname] = useState(pathname);
+
+  const [user, setUser] = useState<AuthUserSummary | null>(initialUser);
+  const [prevInitialKey, setPrevInitialKey] = useState(
+    initialUser ? `${initialUser.id}:${initialUser.role}` : ""
+  );
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
 
   const cartItems = useCartStore((state) => state.items);
   const cartHydrated = useCartStore((state) => state.hasHydrated);
@@ -43,6 +65,14 @@ export function Navbar() {
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const nextInitialKey = initialUser
+    ? `${initialUser.id}:${initialUser.role}`
+    : "";
+  if (nextInitialKey !== prevInitialKey) {
+    setPrevInitialKey(nextInitialKey);
+    setUser(initialUser);
+  }
+
   // Close open menus automatically whenever the route changes.
   if (pathname !== prevPathname) {
     setPrevPathname(pathname);
@@ -51,6 +81,18 @@ export function Navbar() {
     setHoverMenu(null);
     setSearchOpen(false);
   }
+
+  useEffect(() => {
+    const handleAuthChange = (event: Event) => {
+      const customEvent = event as CustomEvent<AuthUserSummary | null>;
+      setUser(customEvent.detail ?? null);
+    };
+
+    window.addEventListener("crimson-auth-changed", handleAuthChange);
+    return () => {
+      window.removeEventListener("crimson-auth-changed", handleAuthChange);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -195,9 +237,37 @@ export function Navbar() {
     router.push(targetUrl);
   };
 
+  const handleLogout = async () => {
+    if (isLoggingOut) {
+      return;
+    }
+    setIsLoggingOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      setUser(null);
+      window.dispatchEvent(
+        new CustomEvent("crimson-auth-changed", { detail: null })
+      );
+      closeAllMenus();
+      router.push("/");
+      router.refresh();
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
   const toggleMobileSection = (label: string) => {
     setExpandedMobile((current) => (current === label ? null : label));
   };
+
+  const accountDisplayName =
+    user?.fullName?.split(" ")[0] ??
+    user?.email.split("@")[0] ??
+    "Account";
+  const accountOpen =
+    hoverMenu === ACCOUNT_MENU_KEY || pinnedMenu === ACCOUNT_MENU_KEY;
+  const accountRouteActive =
+    isRouteActive(pathname, "/account") || isRouteActive(pathname, "/admin");
 
   return (
     <header
@@ -223,7 +293,7 @@ export function Navbar() {
         {/* Desktop navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden md:flex md:items-center md:gap-7"
+          className="hidden md:flex md:items-center md:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             if (item.items && item.items.length > 0) {
@@ -362,7 +432,7 @@ export function Navbar() {
             onClick={closeAllMenus}
             aria-label={`Cart (${cartCount} items)`}
             title="Cart"
-            className={`relative mr-1.5 p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
               isRouteActive(pathname, "/cart")
                 ? "text-brand"
                 : "text-white/85 hover:text-brand"
@@ -376,10 +446,112 @@ export function Navbar() {
             ) : null}
           </Link>
 
+          {user ? (
+            <div
+              className="relative"
+              onMouseEnter={() => handleDesktopEnter(ACCOUNT_MENU_KEY)}
+              onMouseLeave={() => handleDesktopLeave(ACCOUNT_MENU_KEY)}
+              onBlur={(event) => handleDesktopBlur(event, ACCOUNT_MENU_KEY)}
+            >
+              <button
+                ref={(el) => {
+                  triggerRefs.current[ACCOUNT_MENU_KEY] = el;
+                }}
+                type="button"
+                aria-expanded={accountOpen}
+                aria-haspopup="menu"
+                onClick={() => handleDesktopTriggerClick(ACCOUNT_MENU_KEY)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 px-2 py-2 font-heading text-sm font-medium uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  accountRouteActive || accountOpen
+                    ? "text-brand"
+                    : "text-white/90 hover:text-brand"
+                }`}
+              >
+                <User className="h-4 w-4" aria-hidden="true" />
+                <span className="max-w-24 truncate">{accountDisplayName}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 transition-transform duration-150 motion-reduce:transition-none ${
+                    accountOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              {accountOpen ? (
+                <div
+                  role="menu"
+                  aria-label="Account menu"
+                  className="absolute right-0 top-full min-w-48 border border-white/15 bg-black py-1.5 shadow-lg"
+                >
+                  <Link
+                    href="/account"
+                    role="menuitem"
+                    onClick={closeAllMenus}
+                    className={`block px-4 py-2 text-sm transition-colors ${
+                      pathname === "/account"
+                        ? "bg-white/5 font-medium text-brand"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    My Account
+                  </Link>
+                  <Link
+                    href="/account/orders"
+                    role="menuitem"
+                    onClick={closeAllMenus}
+                    className={`block px-4 py-2 text-sm transition-colors ${
+                      isRouteActive(pathname, "/account/orders")
+                        ? "bg-white/5 font-medium text-brand"
+                        : "text-white/85 hover:bg-white/10 hover:text-white"
+                    }`}
+                  >
+                    My Orders
+                  </Link>
+                  {user.role === "admin" ? (
+                    <Link
+                      href="/admin"
+                      role="menuitem"
+                      onClick={closeAllMenus}
+                      className={`block px-4 py-2 text-sm transition-colors ${
+                        isRouteActive(pathname, "/admin")
+                          ? "bg-white/5 font-medium text-brand"
+                          : "text-white/85 hover:bg-white/10 hover:text-white"
+                      }`}
+                    >
+                      Admin Dashboard
+                    </Link>
+                  ) : null}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    disabled={isLoggingOut}
+                    onClick={() => void handleLogout()}
+                    className="flex w-full cursor-pointer items-center gap-2 border-t border-white/10 px-4 py-2 text-left text-sm text-white/85 transition-colors hover:bg-white/10 hover:text-brand disabled:opacity-50"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>{isLoggingOut ? "Logging out..." : "Log out"}</span>
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          ) : (
+            <Link
+              href="/login"
+              onClick={closeAllMenus}
+              className={`px-2 py-2 font-heading text-sm font-medium uppercase tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                isRouteActive(pathname, "/login")
+                  ? "text-brand"
+                  : "text-white/90 hover:text-brand"
+              }`}
+            >
+              Log in
+            </Link>
+          )}
+
           <Link
             href="/contact"
             onClick={closeAllMenus}
-            className="inline-flex items-center justify-center border border-brand bg-brand px-5 py-2 font-heading text-sm font-medium uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="ml-1 inline-flex items-center justify-center border border-brand bg-brand px-4 py-2 font-heading text-sm font-medium uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             Let&apos;s Talk
           </Link>
@@ -581,7 +753,66 @@ export function Navbar() {
             })}
           </ul>
 
-          <div className="mt-6">
+          <div className="mt-6 space-y-3 border-t border-white/10 pt-5">
+            {user ? (
+              <>
+                <p className="text-xs uppercase tracking-wider text-white/60">
+                  Signed in as {user.email}
+                </p>
+                <div className="grid grid-cols-2 gap-3">
+                  <Link
+                    href="/account"
+                    onClick={closeAllMenus}
+                    className="flex items-center justify-center border border-white/25 px-4 py-2.5 font-heading text-sm font-medium uppercase tracking-wider text-white hover:border-brand hover:text-brand"
+                  >
+                    My Account
+                  </Link>
+                  <Link
+                    href="/account/orders"
+                    onClick={closeAllMenus}
+                    className="flex items-center justify-center border border-white/25 px-4 py-2.5 font-heading text-sm font-medium uppercase tracking-wider text-white hover:border-brand hover:text-brand"
+                  >
+                    My Orders
+                  </Link>
+                </div>
+                {user.role === "admin" ? (
+                  <Link
+                    href="/admin"
+                    onClick={closeAllMenus}
+                    className="flex w-full items-center justify-center border border-white/25 px-4 py-2.5 font-heading text-sm font-medium uppercase tracking-wider text-white hover:border-brand hover:text-brand"
+                  >
+                    Admin Dashboard
+                  </Link>
+                ) : null}
+                <button
+                  type="button"
+                  disabled={isLoggingOut}
+                  onClick={() => void handleLogout()}
+                  className="flex w-full cursor-pointer items-center justify-center gap-2 border border-white/25 px-4 py-2.5 font-heading text-sm font-medium uppercase tracking-wider text-white hover:border-brand hover:text-brand disabled:opacity-50"
+                >
+                  <LogOut className="h-4 w-4" aria-hidden="true" />
+                  <span>{isLoggingOut ? "Logging out..." : "Log out"}</span>
+                </button>
+              </>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <Link
+                  href="/login"
+                  onClick={closeAllMenus}
+                  className="flex items-center justify-center border border-white/25 px-4 py-2.5 font-heading text-sm font-medium uppercase tracking-wider text-white hover:border-brand hover:text-brand"
+                >
+                  Log in
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={closeAllMenus}
+                  className="flex items-center justify-center border border-white/25 px-4 py-2.5 font-heading text-sm font-medium uppercase tracking-wider text-white hover:border-brand hover:text-brand"
+                >
+                  Sign up
+                </Link>
+              </div>
+            )}
+
             <Link
               href="/contact"
               onClick={closeAllMenus}
