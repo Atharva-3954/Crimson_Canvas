@@ -8,9 +8,10 @@ import type {
 } from "@/types/pages";
 
 export const ABOUT_PAGE_CONTENT: AboutPageContent = {
-  imageSrc: "/images/about-studio.png",
-  imageAlt:
-    "Large dark charcoal and crimson abstract canvas painting inside the studio",
+  imageSrc: "/images/about-main.png",
+  imageAlt: "Dynamic figure painted in expressive red, teal, and gold strokes",
+  secondaryImageSrc: "/images/about-small.png",
+  secondaryImageAlt: "Painted portrait of a serene face on a crimson canvas",
   highlightLabel: "Independent Studio · Sample Bio",
   heading: "Built Around Bold Colour & Tactile Canvas",
   paragraphs: [
@@ -29,76 +30,68 @@ export const ABOUT_PAGE_CONTENT: AboutPageContent = {
     "Sample archive of collector pieces (swipe, use buttons, or press arrow keys).",
   recentlySoldArtworks: [
     {
-      id: "sold-vermilion-fold",
-      title: "Vermilion Fold",
+      id: "sold-abstract-blocks",
+      title: "Crimson & Gold Blocks",
       medium: "Acrylic on linen",
       dimensions: "24 x 30 in",
-      imageSrc: "/images/sold-1.png",
-      imageAlt:
-        "Warm ivory canvas crossed by a bold crimson diagonal band and dark ink circle",
+      imageSrc: "/images/art-6.png",
+      imageAlt: "Abstract blocks painted in crimson, teal, ink, and gold",
     },
     {
-      id: "sold-night-study",
-      title: "Night Study II",
+      id: "sold-red-sun",
+      title: "Red Sun Over Water",
       medium: "Mixed media on canvas",
       dimensions: "30 x 40 in",
-      imageSrc: "/images/sold-2.png",
-      imageAlt:
-        "Charcoal abstract composition lifted by a crimson pillar and bone geometry",
+      imageSrc: "/images/art-7.png",
+      imageAlt: "Red sun setting over dark impasto ocean waves",
     },
     {
-      id: "sold-stone-horizon",
-      title: "Stone Horizon",
-      medium: "Acrylic & grit",
+      id: "sold-panther",
+      title: "Shadow Panther",
+      medium: "Acrylic impasto",
       dimensions: "20 x 28 in",
-      imageSrc: "/images/sold-3.png",
-      imageAlt:
-        "Sand-toned minimalist artwork featuring muted red structure and slate orb",
+      imageSrc: "/images/art-8.png",
+      imageAlt: "Black panther painted against bold crimson brushstrokes",
     },
     {
-      id: "sold-oxblood-frame",
-      title: "Oxblood Frame",
+      id: "sold-stag",
+      title: "Golden Stag",
       medium: "Acrylic on stretched canvas",
       dimensions: "24 x 36 in",
-      imageSrc: "/images/sold-4.png",
-      imageAlt:
-        "Deep oxblood and espresso painting balanced with an off-white geometric shape",
+      imageSrc: "/images/art-9.png",
+      imageAlt: "Painted stag portrait with crimson and gold leaf accents",
     },
   ],
 };
 
 export const PROJECTS_LIST: readonly ProjectItem[] = [
   {
-    id: "crimson-atrium",
-    category: "Lobby Commission",
-    title: "Crimson Atrium Diptych",
-    imageSrc: "/images/project-1.png",
-    imageAlt:
-      "Deep ink and crimson abstract diptych created for a minimalist foyer",
+    id: "stag-study",
+    category: "Wildlife Series",
+    title: "Crimson & Gold Stag",
+    imageSrc: "/images/art-9.png",
+    imageAlt: "Textured painting of a stag highlighted in crimson and gold",
   },
   {
-    id: "paper-monolith",
+    id: "koi-harmony",
     category: "Private Collection",
-    title: "Paper & Monolith Series",
-    imageSrc: "/images/project-2.png",
-    imageAlt:
-      "Warm ivory canvas featuring stark black and crimson architectural blocks",
+    title: "Four Koi in Motion",
+    imageSrc: "/images/art-10.png",
+    imageAlt: "Red and gold koi fish swirling through dark teal water",
   },
   {
-    id: "charcoal-echo",
+    id: "scarlet-dancer",
     category: "Gallery Exhibition",
-    title: "Charcoal Echo Studies",
-    imageSrc: "/images/project-3.png",
-    imageAlt:
-      "Slate-grey layered composition accented with vermilion brushwork",
+    title: "Scarlet Dancer Study",
+    imageSrc: "/images/art-11.png",
+    imageAlt: "Dancer in a flowing red dress painted with golden highlights",
   },
   {
-    id: "quiet-geometry",
-    category: "Interior Collaboration",
-    title: "Quiet Geometry Triptych",
-    imageSrc: "/images/project-4.png",
-    imageAlt:
-      "Stone-beige textured abstract painting paired with a crisp red wedge",
+    id: "alpine-sunset",
+    category: "Landscape Commission",
+    title: "Mountain Sunset",
+    imageSrc: "/images/art-12.png",
+    imageAlt: "Mountain peaks glowing beneath a fiery crimson and gold sunset",
   },
 ];
 
@@ -108,7 +101,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     name: "Studio Artist",
     role: "Lead Acrylic Painter",
     imageSrc: "/images/team/ronit.jpg",
-    imageAlt: "Abstract geometric studio emblem in charcoal, crimson, and ivory",
+    imageAlt: "Portrait of Studio Artist, Lead Acrylic Painter",
     socials: SOCIAL_LINKS,
   },
   {
@@ -116,7 +109,7 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     name: "Studio Curator",
     role: "Gallery Curator",
     imageSrc: "/images/team/atharva.png",
-    imageAlt: "Abstract geometric studio emblem in warm paper, ink, and red",
+    imageAlt: "Portrait of Studio Curator, Gallery Curator",
     socials: SOCIAL_LINKS,
   },
   {
@@ -124,15 +117,15 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
     name: "Archival Framer",
     role: "Custom Frame Maker",
     imageSrc: "/images/team/gaurav.jpg",
-    imageAlt: "Abstract geometric studio emblem in slate, ivory, and crimson",
+    imageAlt: "Portrait of Archival Framer, Custom Frame Maker",
     socials: SOCIAL_LINKS,
   },
   {
     id: "art-advisor-4",
     name: "Art Advisor",
     role: "Sales Consultant",
-    imageSrc: "/images/team/vipul.jpg",
-    imageAlt: "Abstract geometric studio emblem in slate, ivory, and crimson",
+    imageSrc: "/images/team/Vipul.jpg",
+    imageAlt: "Portrait of Art Advisor, Sales Consultant",
     socials: SOCIAL_LINKS,
   },
 ];
@@ -144,8 +137,8 @@ export const REVIEWS_LIST: readonly ReviewItem[] = [
     role: "Sample Residential Client",
     rating: 5,
     text: "The crimson brushwork anchors our living area without feeling loud. Texture and matte varnish look rich even in evening light.",
-    imageSrc: "/images/review-1.png",
-    imageAlt: "Abstract geometric avatar badge for Collector One",
+    imageSrc: "/images/avatar-5.png",
+    imageAlt: "Painted portrait of fictional collector one",
   },
   {
     id: "review-2",
@@ -153,8 +146,8 @@ export const REVIEWS_LIST: readonly ReviewItem[] = [
     role: "Sample Design Partner",
     rating: 5,
     text: "Clear dimension notes and framing guidance made placing two companion canvases in a client dining room straightforward.",
-    imageSrc: "/images/review-2.png",
-    imageAlt: "Abstract geometric avatar badge for Interior Studio Two",
+    imageSrc: "/images/avatar-6.png",
+    imageAlt: "Painted portrait of fictional design partner two",
   },
   {
     id: "review-3",
@@ -162,8 +155,8 @@ export const REVIEWS_LIST: readonly ReviewItem[] = [
     role: "Sample Print Collector",
     rating: 4,
     text: "Clean packaging, crisp corner protectors, and an authentic hand-signed certificate tucked neatly behind the stretcher bar.",
-    imageSrc: "/images/review-3.png",
-    imageAlt: "Abstract geometric avatar badge for Gallery Patron Three",
+    imageSrc: "/images/avatar-7.png",
+    imageAlt: "Painted portrait of fictional gallery patron three",
   },
   {
     id: "review-4",
@@ -171,8 +164,8 @@ export const REVIEWS_LIST: readonly ReviewItem[] = [
     role: "Sample Commission Client",
     rating: 5,
     text: "Seeing colour swatches alongside progress photos helped us pick the exact scale and palette for a bright study wall.",
-    imageSrc: "/images/review-4.png",
-    imageAlt: "Abstract geometric avatar badge for Home Collector Four",
+    imageSrc: "/images/avatar-1.png",
+    imageAlt: "Painted portrait of fictional home collector four",
   },
 ];
 

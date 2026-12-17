@@ -10,6 +10,8 @@ export interface StatItem {
 export interface AboutPageContent {
   imageSrc: string;
   imageAlt: string;
+  secondaryImageSrc: string;
+  secondaryImageAlt: string;
   highlightLabel: string;
   heading: string;
   paragraphs: readonly string[];

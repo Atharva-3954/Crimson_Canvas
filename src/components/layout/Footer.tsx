@@ -87,7 +87,10 @@ export async function Footer() {
       <div className="border-t border-white/10 bg-black/40">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>&copy; {currentYear} Crimson Canvas. All rights reserved.</p>
-          <p>Fresher&apos;s portfolio project — demo only, no real sales.</p>
+          <p>
+            Fresher&apos;s portfolio project — AI-generated artwork, demo only,
+            no real sales.
+          </p>
         </div>
       </div>
     </footer>

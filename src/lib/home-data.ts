@@ -14,9 +14,8 @@ export const HERO_CONTENT: HeroContent = {
     "Bold brushwork, rich pigment, and contemporary canvases crafted to anchor quiet spaces.",
   ctaLabel: "Our Services",
   ctaHref: "/services",
-  imageSrc: "/images/hero-painting.jpg",
-  imageAlt:
-    "Abstract crimson, charcoal, and ivory layered canvas painting in the studio",
+  imageSrc: "/images/hero.png",
+  imageAlt: "Woman covered in flowing crimson, gold, and teal paint",
   socialLinks: SOCIAL_LINKS,
 };
 
@@ -54,9 +53,8 @@ export const ABOUT_CONTENT: AboutContent = {
   highlightNote: "Signed on reverse with archival cotton canvas and varnish.",
   ctaLabel: "Get Started",
   ctaHref: "/shop",
-  imageSrc: "/images/about-painting.png",
-  imageAlt:
-    "Textured ivory and crimson geometric study painted on stretched canvas",
+  imageSrc: "/images/about-home.png",
+  imageAlt: "Painted portrait of an ornate masked warrior with crimson drips",
 };
 
 export const EXPLORE_ART_HEADING = {
@@ -66,49 +64,44 @@ export const EXPLORE_ART_HEADING = {
 
 export const GALLERY_ARTWORKS: readonly GalleryArtwork[] = [
   {
-    id: "crimson-horizon",
-    title: "Crimson Horizon",
-    medium: "Acrylic on linen",
+    id: "crimson-blossom",
+    title: "Crimson Blossom",
+    medium: "Acrylic impasto",
     dimensions: "24 x 30 in",
     imageSrc: "/images/art-1.png",
-    imageAlt:
-      "Ivory background painting crossed by a bold crimson diagonal band and charcoal circle",
+    imageAlt: "Painted red blossom tree in vivid impasto brushwork",
   },
   {
-    id: "ember-nocturne",
-    title: "Ember Nocturne",
+    id: "fiery-swirl",
+    title: "Fiery Swirl",
     medium: "Mixed media on canvas",
     dimensions: "30 x 40 in",
     imageSrc: "/images/art-2.png",
-    imageAlt:
-      "Dark charcoal abstract composition accented with vibrant red and warm bone forms",
+    imageAlt: "Fiery swirl painting in crimson, teal, and gold strokes",
   },
   {
-    id: "quiet-vermilion",
-    title: "Quiet Vermilion",
+    id: "prismatic-gaze",
+    title: "Prismatic Gaze",
     medium: "Oil & acrylic study",
     dimensions: "18 x 24 in",
     imageSrc: "/images/art-3.png",
-    imageAlt:
-      "Warm stone-toned minimalist painting featuring a muted red pillar and slate sphere",
+    imageAlt: "Colourful eye painted with bold palette-knife textures",
   },
   {
-    id: "studio-study-iv",
-    title: "Studio Study IV",
-    medium: "Acrylic on raw canvas",
+    id: "rainy-boulevard",
+    title: "Rainy Boulevard",
+    medium: "Oil on canvas",
     dimensions: "24 x 36 in",
     imageSrc: "/images/art-4.png",
-    imageAlt:
-      "Deep oxblood and espresso painting lifted by an off-white architectural shape",
+    imageAlt: "Rainy street painting glowing with evening reflections",
   },
   {
-    id: "paper-and-ink",
-    title: "Paper & Ink",
-    medium: "Acrylic & charcoal",
+    id: "nocturne-sky",
+    title: "Nocturne Swirl",
+    medium: "Acrylic & gold leaf",
     dimensions: "20 x 26 in",
     imageSrc: "/images/art-5.png",
-    imageAlt:
-      "Cool paper-grey minimalist canvas anchored by a stark ink silhouette and red stripe",
+    imageAlt: "Swirling night sky painting in deep indigo, crimson, and gold",
   },
 ];
 

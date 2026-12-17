@@ -49,6 +49,22 @@ export default function AboutPage() {
               ))}
             </div>
 
+            <div className="flex items-center gap-4 border border-ink/10 bg-paper p-3">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-white">
+                <Image
+                  src={ABOUT_PAGE_CONTENT.secondaryImageSrc}
+                  alt={ABOUT_PAGE_CONTENT.secondaryImageAlt}
+                  fill
+                  sizes="64px"
+                  className="object-cover"
+                />
+              </div>
+              <p className="text-xs leading-relaxed text-ink/75 sm:text-sm">
+                Every portrait and study is finished with thick impasto texture
+                and deep crimson accents.
+              </p>
+            </div>
+
             <dl className="grid grid-cols-1 gap-4 border-y border-ink/10 py-5 sm:grid-cols-3">
               {ABOUT_PAGE_CONTENT.stats.map((stat) => (
                 <div key={stat.id}>

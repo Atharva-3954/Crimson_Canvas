@@ -1,6 +1,6 @@
 # Crimson Canvas
 
-A painting gallery and shop built as a portfolio project (demo only — no real sales).
+A painting gallery and shop built as a portfolio project (demo only — no real sales). All gallery paintings, portraits, and studio visuals shown on the site are AI-generated artwork.
 
 ## Tech Stack
 
@@ -8,6 +8,8 @@ A painting gallery and shop built as a portfolio project (demo only — no real 
 - TypeScript (`strict: true`)
 - Tailwind CSS
 - ESLint
+- Supabase (`@supabase/supabase-js`, `@supabase/ssr`)
+- Embla Carousel & Lucide Icons
 - npm
 
 ## Getting Started
