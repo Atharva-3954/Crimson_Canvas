@@ -3,10 +3,12 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { FOOTER_CONTACT } from "@/lib/navigation";
+import { SITE_CONTACT } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Contact | Crimson Canvas",
+  description:
+    "Get in touch with Crimson Canvas in Pune for commissions, sizing advice, or artwork inquiries.",
 };
 
 export default function ContactPage() {
@@ -14,7 +16,7 @@ export default function ContactPage() {
     <>
       <PageBanner
         title="Contact Us"
-        subtitle="Questions about commissions, sizing, or this portfolio demo."
+        subtitle="Questions about commissions, sizing, or available paintings."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
@@ -23,7 +25,7 @@ export default function ContactPage() {
           <div className="min-w-0 space-y-6 lg:col-span-7">
             <SectionHeading
               title="Send an Inquiry"
-              subtitle="Preview layout only — submitting shows a demo notice and does not send emails."
+              subtitle="Tell us about the artwork, wall dimensions, or custom commission you have in mind."
             />
             <ContactForm />
           </div>
@@ -31,7 +33,7 @@ export default function ContactPage() {
           <aside className="min-w-0 space-y-6 lg:col-span-5">
             <SectionHeading
               title="Studio Details"
-              subtitle="Placeholder contact details for demonstration."
+              subtitle="Reach our studio in Pune or write to us directly."
             />
 
             <div className="space-y-4 border border-ink/10 bg-paper p-5 sm:p-6">
@@ -42,10 +44,10 @@ export default function ContactPage() {
                 />
                 <div className="min-w-0">
                   <p className="font-heading text-xs font-semibold uppercase tracking-wider text-ink">
-                    Demo Address
+                    Location
                   </p>
                   <p className="mt-0.5 text-sm text-ink/80">
-                    {FOOTER_CONTACT.address}
+                    {SITE_CONTACT.location}
                   </p>
                 </div>
               </div>
@@ -57,33 +59,35 @@ export default function ContactPage() {
                 />
                 <div className="min-w-0">
                   <p className="font-heading text-xs font-semibold uppercase tracking-wider text-ink">
-                    Demo Email
+                    Email
                   </p>
                   <p className="mt-0.5 break-all text-sm text-ink/80">
-                    {FOOTER_CONTACT.email}
+                    {SITE_CONTACT.email}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <Phone
-                  className="mt-0.5 h-5 w-5 shrink-0 text-brand"
-                  aria-hidden="true"
-                />
-                <div className="min-w-0">
-                  <p className="font-heading text-xs font-semibold uppercase tracking-wider text-ink">
-                    Demo Phone
-                  </p>
-                  <p className="mt-0.5 text-sm text-ink/80">
-                    {FOOTER_CONTACT.phone}
-                  </p>
+              {SITE_CONTACT.phone ? (
+                <div className="flex items-start gap-3">
+                  <Phone
+                    className="mt-0.5 h-5 w-5 shrink-0 text-brand"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-heading text-xs font-semibold uppercase tracking-wider text-ink">
+                      Phone
+                    </p>
+                    <p className="mt-0.5 text-sm text-ink/80">
+                      {SITE_CONTACT.phone}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              ) : null}
             </div>
 
             <div className="w-full overflow-hidden border border-ink/10 bg-paper">
               <iframe
-                title="Map of Pune, Maharashtra, India (Sample Studio Location)"
+                title="Map of Pune, Maharashtra, India"
                 src="https://www.google.com/maps?q=Pune,Maharashtra,India&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

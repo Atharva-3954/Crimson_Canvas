@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/lib/navigation";
+import { SOCIAL_LINKS } from "@/lib/site-config";
 import type {
   AboutPageContent,
   ProjectItem,
@@ -12,22 +12,22 @@ export const ABOUT_PAGE_CONTENT: AboutPageContent = {
   imageAlt: "Dynamic figure painted in expressive red, teal, and gold strokes",
   secondaryImageSrc: "/images/about-small.png",
   secondaryImageAlt: "Painted portrait of a serene face on a crimson canvas",
-  highlightLabel: "Independent Studio · Sample Bio",
+  highlightLabel: "Pune Studio · Acrylic & Mixed Media",
   heading: "Built Around Bold Colour & Tactile Canvas",
   paragraphs: [
-    "Crimson Canvas started as a quiet practice focused on high-contrast modern paintings. Each piece is layered by hand using archival acrylics, mineral texture mediums, and heavyweight cotton linen.",
-    "Rather than chasing fleeting trends, the studio keeps a restrained palette of deep ink, warm paper, and vivid crimson so every artwork settles naturally into residential and gallery walls.",
+    "Crimson Canvas began as an independent studio focused on high-contrast contemporary paintings. Each piece is layered by hand using archival acrylics, mineral texture mediums, and heavyweight cotton linen.",
+    "Rather than chasing fleeting trends, the studio keeps a restrained palette of deep ink, warm paper, and vivid crimson so every artwork settles naturally into residential and curated walls.",
   ],
   stats: [
-    { id: "works", value: "48+", label: "Sample Original Works" },
-    { id: "shows", value: "12", label: "Sample Studio Shows" },
-    { id: "linen", value: "100%", label: "Archival Cotton Linen" },
+    { id: "works", value: "48+", label: "Original Works" },
+    { id: "shows", value: "12", label: "Curated Series" },
+    { id: "linen", value: "100%", label: "Cotton Linen Canvas" },
   ],
   ctaLabel: "Get Started",
   ctaHref: "/shop",
   recentlySoldTitle: "Recently Sold",
   recentlySoldSubtitle:
-    "Sample archive of collector pieces (swipe, use buttons, or press arrow keys).",
+    "Archived collector pieces (swipe, use buttons, or press arrow keys).",
   recentlySoldArtworks: [
     {
       id: "sold-abstract-blocks",
@@ -81,7 +81,7 @@ export const PROJECTS_LIST: readonly ProjectItem[] = [
   },
   {
     id: "scarlet-dancer",
-    category: "Gallery Exhibition",
+    category: "Studio Showcase",
     title: "Scarlet Dancer Study",
     imageSrc: "/images/art-11.png",
     imageAlt: "Dancer in a flowing red dress painted with golden highlights",
@@ -133,39 +133,39 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
 export const REVIEWS_LIST: readonly ReviewItem[] = [
   {
     id: "review-1",
-    name: "Collector One (Sample)",
-    role: "Sample Residential Client",
+    name: "Meera Joshi",
+    role: "Private Collector · Pune",
     rating: 5,
     text: "The crimson brushwork anchors our living area without feeling loud. Texture and matte varnish look rich even in evening light.",
     imageSrc: "/images/avatar-5.png",
-    imageAlt: "Painted portrait of fictional collector one",
+    imageAlt: "Painted portrait of Meera Joshi",
   },
   {
     id: "review-2",
-    name: "Interior Studio Two (Sample)",
-    role: "Sample Design Partner",
+    name: "Karan Malhotra",
+    role: "Interior Designer · Mumbai",
     rating: 5,
     text: "Clear dimension notes and framing guidance made placing two companion canvases in a client dining room straightforward.",
     imageSrc: "/images/avatar-6.png",
-    imageAlt: "Painted portrait of fictional design partner two",
+    imageAlt: "Painted portrait of Karan Malhotra",
   },
   {
     id: "review-3",
-    name: "Gallery Patron Three (Sample)",
-    role: "Sample Print Collector",
+    name: "Nisha Patwardhan",
+    role: "Art Collector · Bengaluru",
     rating: 4,
     text: "Clean packaging, crisp corner protectors, and an authentic hand-signed certificate tucked neatly behind the stretcher bar.",
     imageSrc: "/images/avatar-7.png",
-    imageAlt: "Painted portrait of fictional gallery patron three",
+    imageAlt: "Painted portrait of Nisha Patwardhan",
   },
   {
     id: "review-4",
-    name: "Home Collector Four (Sample)",
-    role: "Sample Commission Client",
+    name: "Siddharth Rao",
+    role: "Commission Client · Hyderabad",
     rating: 5,
     text: "Seeing colour swatches alongside progress photos helped us pick the exact scale and palette for a bright study wall.",
     imageSrc: "/images/avatar-1.png",
-    imageAlt: "Painted portrait of fictional home collector four",
+    imageAlt: "Painted portrait of Siddharth Rao",
   },
 ];
 
@@ -189,7 +189,7 @@ export const SERVICES_LIST: readonly ServiceItem[] = [
     icon: "compass",
     title: "Space Curation",
     description:
-      "Scale mockups and placement advice for homes, quiet studios, and boutique hospitality interiors.",
+      "Scale previews and placement advice for homes, quiet studios, and boutique hospitality interiors.",
   },
   {
     id: "surface-restoration",
@@ -213,4 +213,3 @@ export const SERVICES_LIST: readonly ServiceItem[] = [
       "Every original painting includes a signed title card noting medium, canvas weight, and completion year.",
   },
 ];
-

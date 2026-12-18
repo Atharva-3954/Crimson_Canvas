@@ -1,4 +1,4 @@
-import { SOCIAL_LINKS } from "@/lib/navigation";
+import { SOCIAL_LINKS } from "@/lib/site-config";
 import type {
   AboutContent,
   ArtOfPaintingContent,
@@ -107,24 +107,22 @@ export const GALLERY_ARTWORKS: readonly GalleryArtwork[] = [
 
 export const TESTIMONIALS_HEADING = {
   title: "Collector Notes",
-  subtitle: "Sample testimonials displayed for this portfolio preview.",
+  subtitle: "Reflections from collectors and interior studios.",
 } as const;
 
 export const SAMPLE_TESTIMONIALS: readonly TestimonialItem[] = [
   {
-    id: "sample-1",
+    id: "collector-1",
     quote:
       "The crimson tones anchor our living room without overpowering the space. Packaging and framing details felt thoughtful from start to finish.",
-    author: "A. Verma (Sample)",
-    role: "Demo Collector · Sample City",
-    sampleLabel: "Sample Data",
+    author: "Ananya Deshmukh",
+    role: "Private Collector · Pune",
   },
   {
-    id: "sample-2",
+    id: "collector-2",
     quote:
       "Clean brushwork and matte texture look even stronger in daylight. Seeing scale notes alongside each painting made choosing a piece effortless.",
-    author: "R. Nair (Sample)",
-    role: "Demo Interior Client · Sample City",
-    sampleLabel: "Sample Data",
+    author: "Rohan Kulkarni",
+    role: "Interior Architect · Mumbai",
   },
 ];

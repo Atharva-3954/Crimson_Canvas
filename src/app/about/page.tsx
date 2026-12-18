@@ -8,6 +8,8 @@ import { ABOUT_PAGE_CONTENT } from "@/lib/pages-data";
 
 export const metadata: Metadata = {
   title: "About | Crimson Canvas",
+  description:
+    "Learn about the Crimson Canvas painting studio, materials, and archived collector works.",
 };
 
 export default function AboutPage() {

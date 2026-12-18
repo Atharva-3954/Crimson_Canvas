@@ -542,12 +542,7 @@ export function CartView() {
               <p className="text-xs text-ink/65">
                 Updating cart totals from server...
               </p>
-            ) : (
-              <p className="text-xs text-ink/65">
-                Portfolio demo only — checkout payment will be wired in a later
-                step.
-              </p>
-            )}
+            ) : null}
           </div>
         </aside>
       </div>

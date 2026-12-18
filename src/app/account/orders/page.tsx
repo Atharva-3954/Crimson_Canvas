@@ -70,8 +70,8 @@ async function AccountOrdersContent() {
           No Orders Yet
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-ink/75">
-          You have not placed any demo orders yet. Explore our shop to start
-          building your collection.
+          You have not placed any orders yet. Explore our shop to start building
+          your collection.
         </p>
         <div className="mt-6">
           <Link href="/shop" className={getButtonClasses({ variant: "solid" })}>
@@ -131,7 +131,7 @@ export default function AccountOrdersPage() {
     <>
       <PageBanner
         title="My Orders"
-        subtitle="Demo order history belonging to your signed-in account."
+        subtitle="Order history belonging to your signed-in account."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "My Account", href: "/account" },

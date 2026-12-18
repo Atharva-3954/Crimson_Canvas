@@ -237,11 +237,7 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
           className="mt-0.5 h-5 w-5 shrink-0 text-brand"
           aria-hidden="true"
         />
-        <p>
-          <strong>Demo payment, no real money:</strong> This portfolio checkout
-          uses a server-signed mock payment screen. No real payment card or
-          money is processed.
-        </p>
+        <p>Test checkout: no payment is taken and nothing will be shipped.</p>
       </div>
 
       {hasUnavailable || hasStockClamp ? (
@@ -350,7 +346,7 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
               disabled={isSubmitting}
               value={customerPhone}
               onChange={(event) => setCustomerPhone(event.target.value)}
-              placeholder="+91 00000 00000"
+              placeholder="Phone number"
               className={inputClasses}
             />
             {fieldErrors.customerPhone ? (

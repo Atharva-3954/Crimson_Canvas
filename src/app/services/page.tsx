@@ -14,6 +14,8 @@ import type { ServiceIconKey } from "@/types/pages";
 
 export const metadata: Metadata = {
   title: "Services | Crimson Canvas",
+  description:
+    "Custom canvas commissions, archival framing, curation, and artwork care by Crimson Canvas.",
 };
 
 function ServiceIcon({ icon }: { icon: ServiceIconKey }) {
@@ -46,7 +48,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <SectionHeading
             title="What We Offer"
-            subtitle="Hover over a card to highlight each studio service."
+            subtitle="Custom commissions, archival framing, and studio care."
           />
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

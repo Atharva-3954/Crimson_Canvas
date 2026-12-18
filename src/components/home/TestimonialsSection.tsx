@@ -6,7 +6,7 @@ import {
 } from "@/lib/home-data";
 
 /**
- * Sample collector testimonials grid (1 column on mobile, 2 columns on desktop).
+ * Collector testimonials grid (1 column on mobile, 2 columns on desktop).
  */
 export function TestimonialsSection() {
   return (
@@ -24,12 +24,7 @@ export function TestimonialsSection() {
               className="flex flex-col justify-between border border-ink/10 bg-paper p-6 transition-colors duration-200 hover:border-brand motion-reduce:transition-none sm:p-8"
             >
               <div>
-                <div className="flex items-center justify-between gap-4">
-                  <Quote className="h-6 w-6 text-brand" aria-hidden="true" />
-                  <span className="border border-brand/30 bg-white px-2.5 py-0.5 font-heading text-[11px] font-medium uppercase tracking-widest text-brand">
-                    {item.sampleLabel}
-                  </span>
-                </div>
+                <Quote className="h-6 w-6 text-brand" aria-hidden="true" />
 
                 <blockquote className="mt-4 text-sm leading-relaxed text-ink/85 sm:text-base">
                   &ldquo;{item.quote}&rdquo;
@@ -49,4 +44,3 @@ export function TestimonialsSection() {
     </section>
   );
 }
-

@@ -34,7 +34,7 @@ export default function SignupPage({ searchParams }: SignupPageProps) {
     <>
       <PageBanner
         title="Sign Up"
-        subtitle="Create a customer account to track your demo orders."
+        subtitle="Create a customer account to track your orders."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sign Up" }]}
       />
       <section className="bg-white py-12 sm:py-16">

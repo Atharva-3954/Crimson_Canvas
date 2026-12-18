@@ -71,7 +71,7 @@ export function MockPayView({
       setFailedMessage(
         data.message ??
           data.error ??
-          "Demo payment failed. No money was taken and your cart was kept."
+          "Payment could not be completed. No payment was taken and your cart was kept."
       );
       setIsSubmitting(false);
     } catch {
@@ -92,7 +92,7 @@ export function MockPayView({
           />
           <div>
             <p className="font-heading text-xs font-semibold uppercase tracking-widest text-brand">
-              Demo Payment Not Completed
+              Test Payment Not Completed
             </p>
             <h2 className="mt-1 font-heading text-2xl font-bold uppercase tracking-wide text-ink">
               Order #{orderNumber} Cancelled
@@ -136,12 +136,10 @@ export function MockPayView({
         />
         <div>
           <p className="font-heading text-xs font-bold uppercase tracking-wider text-brand">
-            Demo Payment, No Real Money
+            Test Payment
           </p>
           <p className="mt-0.5 text-ink/80">
-            Simulated payment terminal for portfolio demonstration only. Choose{" "}
-            <strong>Pay</strong> to complete or <strong>Fail payment</strong> to
-            test failure recovery.
+            Test checkout: no payment is taken and nothing will be shipped.
           </p>
         </div>
       </div>

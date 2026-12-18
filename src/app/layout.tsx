@@ -21,7 +21,7 @@ const oswald = Oswald({
 export const metadata: Metadata = {
   title: "Crimson Canvas | Painting Gallery & Shop",
   description:
-    "A curated painting gallery and portfolio shop built with Next.js.",
+    "A curated painting gallery and shop featuring contemporary canvas artworks.",
 };
 
 export default function RootLayout({

@@ -289,7 +289,10 @@ export async function POST(request: Request) {
           .update({ status: "cancelled" })
           .eq("id", orderId);
         return NextResponse.json<CreateOrderResponse>(
-          { ok: false, error: "Unable to initialize demo payment." },
+          {
+            ok: false,
+            error: "Payment is temporarily unavailable. Please try again.",
+          },
           { status: 500 }
         );
       }
@@ -299,7 +302,10 @@ export async function POST(request: Request) {
         .update({ status: "cancelled" })
         .eq("id", orderId);
       return NextResponse.json<CreateOrderResponse>(
-        { ok: false, error: "Demo payment service is not configured yet." },
+        {
+          ok: false,
+          error: "Payment is temporarily unavailable. Please try again.",
+        },
         { status: 500 }
       );
     }

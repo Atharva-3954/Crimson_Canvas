@@ -6,7 +6,7 @@ import { requireAuth } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Checkout | Crimson Canvas",
-  description: "Protected demo checkout for Crimson Canvas.",
+  description: "Review your shipping details and proceed to test payment.",
 };
 
 async function CheckoutContent() {
@@ -25,7 +25,7 @@ export default function CheckoutPage() {
     <>
       <PageBanner
         title="Checkout"
-        subtitle="Demo checkout — review shipping details and proceed to mock payment."
+        subtitle="Review your shipping details and proceed to test payment."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Shop", href: "/shop" },

@@ -1,9 +1,4 @@
-import type {
-  ContactDetails,
-  NavItem,
-  NavSubItem,
-  SocialLink,
-} from "@/types/navigation";
+import type { NavItem, NavSubItem } from "@/types/navigation";
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
@@ -38,19 +33,6 @@ export const FOOTER_QUICK_LINKS: readonly NavSubItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-export const FOOTER_CONTACT: ContactDetails = {
-  address: "000 Demo Gallery Lane, Sample City 000000",
-  email: "demo@crimson-canvas.example",
-  phone: "+00 0000 000 000",
-};
-
-export const SOCIAL_LINKS: readonly SocialLink[] = [
-  { label: "Instagram", href: "#" },
-  { label: "Pinterest", href: "#" },
-  { label: "Behance", href: "#" },
-  { label: "X", href: "#" },
-];
-
 /**
  * Checks whether the current pathname matches a given route path.
  */
@@ -60,4 +42,3 @@ export function isRouteActive(pathname: string, href: string): boolean {
   }
   return pathname === href || pathname.startsWith(`${href}/`);
 }
-

@@ -6,6 +6,8 @@ import { TEAM_MEMBERS } from "@/lib/pages-data";
 
 export const metadata: Metadata = {
   title: "Team | Crimson Canvas",
+  description:
+    "Meet the artists, curators, framers, and advisors behind Crimson Canvas.",
 };
 
 export default function TeamPage() {
@@ -13,7 +15,7 @@ export default function TeamPage() {
     <>
       <PageBanner
         title="Our Team"
-        subtitle="Fictional sample studio roles behind Crimson Canvas."
+        subtitle="The studio artists, curators, and framers behind Crimson Canvas."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Pages" },
@@ -25,7 +27,7 @@ export default function TeamPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <SectionHeading
             title="Studio Roles"
-            subtitle="Sample team profiles with abstract emblems for portfolio preview."
+            subtitle="Meet the people crafting, framing, and curating every collection."
           />
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

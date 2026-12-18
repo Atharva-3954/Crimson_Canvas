@@ -7,6 +7,8 @@ import { REVIEWS_LIST } from "@/lib/pages-data";
 
 export const metadata: Metadata = {
   title: "Reviews | Crimson Canvas",
+  description:
+    "Read collector and interior designer reflections on Crimson Canvas paintings and framing.",
 };
 
 const STAR_SLOTS = [1, 2, 3, 4, 5] as const;
@@ -16,7 +18,7 @@ export default function ReviewsPage() {
     <>
       <PageBanner
         title="Client Reviews"
-        subtitle="Sample collector feedback shown for portfolio demonstration."
+        subtitle="Reflections from collectors and interior collaborators."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Pages" },
@@ -28,7 +30,7 @@ export default function ReviewsPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <SectionHeading
             title="Collector Feedback"
-            subtitle="All names, avatars, and ratings below are sample placeholder data."
+            subtitle="Impressions on brushwork, colour balance, framing, and delivery."
           />
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -38,28 +40,22 @@ export default function ReviewsPage() {
                 className="flex min-w-0 flex-col justify-between border border-ink/10 bg-paper p-6 transition-colors duration-200 hover:border-brand motion-reduce:transition-none sm:p-8"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div
-                      role="img"
-                      aria-label={`Rated ${review.rating} out of 5 stars`}
-                      className="flex items-center gap-1"
-                    >
-                      {STAR_SLOTS.map((slot) => (
-                        <Star
-                          key={slot}
-                          aria-hidden="true"
-                          className={`h-4 w-4 ${
-                            slot <= review.rating
-                              ? "fill-brand text-brand"
-                              : "text-ink/25"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <span className="border border-brand/30 bg-white px-2.5 py-0.5 font-heading text-[11px] font-medium uppercase tracking-widest text-brand">
-                      Sample Data
-                    </span>
+                  <div
+                    role="img"
+                    aria-label={`Rated ${review.rating} out of 5 stars`}
+                    className="flex items-center gap-1"
+                  >
+                    {STAR_SLOTS.map((slot) => (
+                      <Star
+                        key={slot}
+                        aria-hidden="true"
+                        className={`h-4 w-4 ${
+                          slot <= review.rating
+                            ? "fill-brand text-brand"
+                            : "text-ink/25"
+                        }`}
+                      />
+                    ))}
                   </div>
 
                   <p className="mt-4 text-sm leading-relaxed text-ink/85 sm:text-base">

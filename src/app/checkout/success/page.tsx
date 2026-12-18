@@ -13,7 +13,7 @@ import type { RawSearchParams } from "@/types/shop";
 
 export const metadata: Metadata = {
   title: "Order Confirmed | Crimson Canvas",
-  description: "Demo order confirmation and summary.",
+  description: "Order confirmation and summary for your Crimson Canvas order.",
 };
 
 interface SuccessPageProps {
@@ -57,7 +57,7 @@ async function CheckoutSuccessContent({ searchParams }: SuccessPageProps) {
           No Order Specified
         </h2>
         <p className="mt-2 text-sm text-ink/75">
-          Check your order history to view past demo orders.
+          Check your order history to view past orders.
         </p>
         <div className="mt-6">
           <Link
@@ -124,7 +124,7 @@ async function CheckoutSuccessContent({ searchParams }: SuccessPageProps) {
           />
           <div>
             <p className="font-heading text-xs font-semibold uppercase tracking-widest text-brand">
-              Demo Payment, No Real Money
+              Order Summary
             </p>
             <h2 className="mt-1 font-heading text-2xl font-bold uppercase tracking-wide text-ink sm:text-3xl">
               Order #{order.order_number}
@@ -230,7 +230,7 @@ export default function CheckoutSuccessPage({ searchParams }: SuccessPageProps) 
     <>
       <PageBanner
         title="Order Confirmed"
-        subtitle="Thank you for testing Crimson Canvas."
+        subtitle="Thank you for your order with Crimson Canvas."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Checkout", href: "/checkout" },

@@ -55,6 +55,5 @@ export interface TestimonialItem {
   quote: string;
   author: string;
   role: string;
-  sampleLabel: string;
 }
 

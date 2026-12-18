@@ -9,7 +9,7 @@ import { requireAdminOrNull } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Admin | Crimson Canvas",
-  description: "Admin-only dashboard placeholder for Crimson Canvas.",
+  description: "Studio administration area for Crimson Canvas.",
 };
 
 async function AdminContent() {
@@ -60,11 +60,10 @@ async function AdminContent() {
         <ShieldCheck className="h-4 w-4" aria-hidden="true" />
         <span>Verified Admin · {admin.email}</span>
       </div>
-      <SectionHeading title="Admin Dashboard Placeholder" />
+      <SectionHeading title="Admin Dashboard" />
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/80 sm:text-base">
-        This admin-only area is protected on both the proxy edge and inside the
-        server page check. Product, order, coupon, and message management tools
-        will be built here in a later step.
+        This restricted studio area is verified on the server. Management tools
+        for products, orders, coupons, and inquiries will be available here.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
         <Link href="/shop" className={getButtonClasses({ variant: "solid" })}>

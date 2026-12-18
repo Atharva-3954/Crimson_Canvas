@@ -1,11 +1,8 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { BrandMark } from "@/components/layout/BrandMark";
-import {
-  FOOTER_CONTACT,
-  FOOTER_QUICK_LINKS,
-  SOCIAL_LINKS,
-} from "@/lib/navigation";
+import { FOOTER_QUICK_LINKS } from "@/lib/navigation";
+import { SITE_CONTACT, SOCIAL_LINKS } from "@/lib/site-config";
 
 async function getCurrentYear() {
   "use cache";
@@ -14,7 +11,7 @@ async function getCurrentYear() {
 }
 
 /**
- * Site-wide footer with studio summary, navigation links, demo contact info, and portfolio notice.
+ * Site-wide footer with studio summary, navigation links, contact details, and attribution note.
  */
 export async function Footer() {
   const currentYear = await getCurrentYear();
@@ -30,9 +27,8 @@ export async function Footer() {
             </span>
           </Link>
           <p className="text-sm leading-relaxed text-white/75">
-            An original contemporary painting gallery and studio storefront built
-            to showcase bold brushwork, curated collections, and clean web
-            craft.
+            An independent contemporary painting studio and gallery storefront
+            focused on bold brushwork, curated collections, and archival craft.
           </p>
         </div>
 
@@ -59,9 +55,9 @@ export async function Footer() {
             Studio Contact
           </h2>
           <ul className="mt-4 space-y-2 text-sm text-white/75">
-            <li>{FOOTER_CONTACT.address}</li>
-            <li>{FOOTER_CONTACT.email}</li>
-            <li>{FOOTER_CONTACT.phone}</li>
+            <li>{SITE_CONTACT.location}</li>
+            <li>{SITE_CONTACT.email}</li>
+            {SITE_CONTACT.phone ? <li>{SITE_CONTACT.phone}</li> : null}
           </ul>
         </div>
 
@@ -88,12 +84,11 @@ export async function Footer() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>&copy; {currentYear} Crimson Canvas. All rights reserved.</p>
           <p>
-            Fresher&apos;s portfolio project — AI-generated artwork, demo only,
-            no real sales.
+            Crimson Canvas is a portfolio project by Atharva Magare. Artworks
+            are AI-generated and no orders are fulfilled.
           </p>
         </div>
       </div>
     </footer>
   );
 }
-

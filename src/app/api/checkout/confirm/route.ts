@@ -145,7 +145,7 @@ export async function POST(request: Request) {
         cancelled: true,
         orderNumber: order.order_number,
         message:
-          "Demo payment failed. Your order was cancelled and your cart was kept so you can try again.",
+          "Payment could not be completed. Your order was cancelled and your cart was kept so you can try again.",
       });
     }
 

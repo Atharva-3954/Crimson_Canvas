@@ -81,7 +81,7 @@ export function ContactForm() {
             minLength={2}
             value={formData.name}
             onChange={handleChange}
-            placeholder="Sample Name"
+            placeholder="Your full name"
             className={inputClasses}
           />
         </div>
@@ -140,7 +140,7 @@ export function ContactForm() {
             title="Enter 7 to 20 digits, spaces, +, -, or parentheses"
             value={formData.phone}
             onChange={handleChange}
-            placeholder="+00 0000 000 000"
+            placeholder="Optional"
             className={inputClasses}
           />
         </div>

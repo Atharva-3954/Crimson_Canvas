@@ -6,6 +6,8 @@ import { PROJECTS_LIST } from "@/lib/pages-data";
 
 export const metadata: Metadata = {
   title: "Projects | Crimson Canvas",
+  description:
+    "Explore curated painting series, commissions, and multi-panel studio projects by Crimson Canvas.",
 };
 
 export default function ProjectsPage() {
@@ -13,7 +15,7 @@ export default function ProjectsPage() {
     <>
       <PageBanner
         title="Projects"
-        subtitle="Selected studio commissions, exhibitions, and multi-panel series."
+        subtitle="Selected studio commissions, series, and multi-panel works."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Pages" },
@@ -25,7 +27,7 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-6xl space-y-8 px-4 sm:px-6">
           <SectionHeading
             title="Curated Studio Series"
-            subtitle="Sample portfolio project pairings in a two-column gallery layout."
+            subtitle="Selected diptychs, wildlife studies, and landscape commissions."
           />
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">

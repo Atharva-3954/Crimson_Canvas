@@ -12,8 +12,8 @@ import { createClient } from "@/lib/supabase/server";
 import type { OrderItemRow, OrderRow } from "@/types/database";
 
 export const metadata: Metadata = {
-  title: "Demo Payment | Crimson Canvas",
-  description: "Demo payment confirmation step — no real money.",
+  title: "Test Payment | Crimson Canvas",
+  description: "Test payment confirmation for your Crimson Canvas order.",
 };
 
 interface PayPageProps {
@@ -84,7 +84,7 @@ async function MockPayContent({ params }: PayPageProps) {
             </h2>
             <p className="mt-2 text-sm text-ink/80">
               This payment attempt was {order.status}. Start a fresh payment
-              attempt from checkout if you still wish to place this demo order.
+              attempt from checkout if you still wish to place this order.
             </p>
           </div>
         </div>
@@ -124,10 +124,10 @@ async function MockPayContent({ params }: PayPageProps) {
     return (
       <div role="alert" className="border-l-4 border-brand bg-paper p-6">
         <p className="font-heading text-lg font-bold uppercase text-ink">
-          Demo Payment Unavailable
+          Payment Temporarily Unavailable
         </p>
         <p className="mt-1 text-sm text-ink/75">
-          Server payment signing is not configured yet.
+          Payment is temporarily unavailable. Please try again.
         </p>
       </div>
     );
@@ -154,8 +154,8 @@ export default function MockPayPage({ params }: PayPageProps) {
   return (
     <>
       <PageBanner
-        title="Demo Payment"
-        subtitle="Demo payment, no real money — test payment confirmation."
+        title="Test Payment"
+        subtitle="Test checkout: no payment is taken and nothing will be shipped."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Checkout", href: "/checkout" },
