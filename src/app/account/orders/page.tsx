@@ -90,19 +90,36 @@ async function AccountOrdersContent() {
           className="flex flex-col justify-between gap-4 border border-ink/10 bg-paper p-5 sm:flex-row sm:items-center"
         >
           <div>
-            <p className="font-heading text-xs uppercase tracking-widest text-brand">
+            <span className="inline-block bg-white px-2.5 py-0.5 font-heading text-xs font-semibold uppercase tracking-widest text-brand">
               {order.status}
-            </p>
-            <h2 className="mt-1 font-heading text-lg font-bold uppercase tracking-wide text-ink">
+            </span>
+            <h2 className="mt-2 font-heading text-lg font-bold uppercase tracking-wide text-ink">
               Order #{order.order_number}
             </h2>
             <p className="mt-0.5 text-xs text-ink/65">
               Placed on {new Date(order.created_at).toLocaleDateString("en-IN")}
             </p>
           </div>
-          <p className="font-heading text-xl font-bold text-ink">
-            {formatPriceInr(order.total_paise)}
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <p className="font-heading text-xl font-bold text-ink">
+              {formatPriceInr(order.total_paise)}
+            </p>
+            {order.status === "pending" ? (
+              <Link
+                href={`/checkout/pay/${encodeURIComponent(order.order_number)}`}
+                className={getButtonClasses({ variant: "solid", size: "sm" })}
+              >
+                Complete Payment
+              </Link>
+            ) : order.status === "paid" ? (
+              <Link
+                href={`/checkout/success?order=${encodeURIComponent(order.order_number)}`}
+                className={getButtonClasses({ variant: "outline", size: "sm" })}
+              >
+                View Summary
+              </Link>
+            ) : null}
+          </div>
         </article>
       ))}
     </div>

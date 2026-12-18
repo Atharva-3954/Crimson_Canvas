@@ -43,7 +43,7 @@ set
   image_path = '/images/art-4.png'
 where slug = 'paper-and-ink';
 
-update public.products
+update public.productscla
 set
   title = 'Scarlet Dancer',
   description = 'Graceful dancer wrapped in flowing scarlet fabric and gold brushwork mid-turn.',
