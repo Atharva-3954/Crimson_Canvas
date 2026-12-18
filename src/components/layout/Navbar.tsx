@@ -268,6 +268,7 @@ export function Navbar({ initialUser = null }: NavbarProps) {
     hoverMenu === ACCOUNT_MENU_KEY || pinnedMenu === ACCOUNT_MENU_KEY;
   const accountRouteActive =
     isRouteActive(pathname, "/account") || isRouteActive(pathname, "/admin");
+  const isAdminRoute = isRouteActive(pathname, "/admin");
 
   return (
     <header
@@ -408,43 +409,47 @@ export function Navbar({ initialUser = null }: NavbarProps) {
             )}
           </button>
 
-          <Link
-            href="/wishlist"
-            onClick={closeAllMenus}
-            aria-label={`Wishlist (${wishlistCount} items)`}
-            title="Wishlist"
-            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              isRouteActive(pathname, "/wishlist")
-                ? "text-brand"
-                : "text-white/85 hover:text-brand"
-            }`}
-          >
-            <Heart className="h-5 w-5" aria-hidden="true" />
-            {wishlistCount > 0 ? (
-              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
-                {wishlistCount}
-              </span>
-            ) : null}
-          </Link>
+          {!isAdminRoute ? (
+            <>
+              <Link
+                href="/wishlist"
+                onClick={closeAllMenus}
+                aria-label={`Wishlist (${wishlistCount} items)`}
+                title="Wishlist"
+                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  isRouteActive(pathname, "/wishlist")
+                    ? "text-brand"
+                    : "text-white/85 hover:text-brand"
+                }`}
+              >
+                <Heart className="h-5 w-5" aria-hidden="true" />
+                {wishlistCount > 0 ? (
+                  <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                    {wishlistCount}
+                  </span>
+                ) : null}
+              </Link>
 
-          <Link
-            href="/cart"
-            onClick={closeAllMenus}
-            aria-label={`Cart (${cartCount} items)`}
-            title="Cart"
-            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              isRouteActive(pathname, "/cart")
-                ? "text-brand"
-                : "text-white/85 hover:text-brand"
-            }`}
-          >
-            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-            {cartCount > 0 ? (
-              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
-                {cartCount}
-              </span>
-            ) : null}
-          </Link>
+              <Link
+                href="/cart"
+                onClick={closeAllMenus}
+                aria-label={`Cart (${cartCount} items)`}
+                title="Cart"
+                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  isRouteActive(pathname, "/cart")
+                    ? "text-brand"
+                    : "text-white/85 hover:text-brand"
+                }`}
+              >
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                {cartCount > 0 ? (
+                  <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                    {cartCount}
+                  </span>
+                ) : null}
+              </Link>
+            </>
+          ) : null}
 
           {user ? (
             <div
@@ -578,41 +583,45 @@ export function Navbar({ initialUser = null }: NavbarProps) {
             )}
           </button>
 
-          <Link
-            href="/wishlist"
-            onClick={closeAllMenus}
-            aria-label={`Wishlist (${wishlistCount} items)`}
-            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              isRouteActive(pathname, "/wishlist")
-                ? "text-brand"
-                : "text-white/85 hover:text-brand"
-            }`}
-          >
-            <Heart className="h-5 w-5" aria-hidden="true" />
-            {wishlistCount > 0 ? (
-              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
-                {wishlistCount}
-              </span>
-            ) : null}
-          </Link>
+          {!isAdminRoute ? (
+            <>
+              <Link
+                href="/wishlist"
+                onClick={closeAllMenus}
+                aria-label={`Wishlist (${wishlistCount} items)`}
+                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  isRouteActive(pathname, "/wishlist")
+                    ? "text-brand"
+                    : "text-white/85 hover:text-brand"
+                }`}
+              >
+                <Heart className="h-5 w-5" aria-hidden="true" />
+                {wishlistCount > 0 ? (
+                  <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                    {wishlistCount}
+                  </span>
+                ) : null}
+              </Link>
 
-          <Link
-            href="/cart"
-            onClick={closeAllMenus}
-            aria-label={`Cart (${cartCount} items)`}
-            className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              isRouteActive(pathname, "/cart")
-                ? "text-brand"
-                : "text-white/85 hover:text-brand"
-            }`}
-          >
-            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-            {cartCount > 0 ? (
-              <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
-                {cartCount}
-              </span>
-            ) : null}
-          </Link>
+              <Link
+                href="/cart"
+                onClick={closeAllMenus}
+                aria-label={`Cart (${cartCount} items)`}
+                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                  isRouteActive(pathname, "/cart")
+                    ? "text-brand"
+                    : "text-white/85 hover:text-brand"
+                }`}
+              >
+                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
+                {cartCount > 0 ? (
+                  <span className="absolute -top-0.5 -right-0.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-bold leading-none text-white">
+                    {cartCount}
+                  </span>
+                ) : null}
+              </Link>
+            </>
+          ) : null}
 
           <button
             ref={mobileButtonRef}
