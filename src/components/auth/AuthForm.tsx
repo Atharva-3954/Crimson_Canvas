@@ -1,11 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { AuthActionResponse } from "@/types/auth";
+
+const AUTH_REQUEST_TIMEOUT_MS = 15_000;
+const AUTH_NAV_FALLBACK_MS = 8_000;
 
 interface AuthFormProps {
   mode: "login" | "signup";
@@ -31,6 +34,30 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
     Partial<Record<"fullName" | "email" | "password", string>>
   >({});
 
+  const abortRef = useRef<AbortController | null>(null);
+  const fetchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearTimers = useCallback(() => {
+    if (fetchTimerRef.current) {
+      clearTimeout(fetchTimerRef.current);
+      fetchTimerRef.current = null;
+    }
+    if (navTimerRef.current) {
+      clearTimeout(navTimerRef.current);
+      navTimerRef.current = null;
+    }
+    abortRef.current = null;
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      abortRef.current?.abort();
+      clearTimers();
+      setIsSubmitting(false);
+    };
+  }, [clearTimers]);
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) {
@@ -40,6 +67,16 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
     setIsSubmitting(true);
     setFormError(null);
     setFieldErrors({});
+    clearTimers();
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    let timedOut = false;
+
+    fetchTimerRef.current = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, AUTH_REQUEST_TIMEOUT_MS);
 
     try {
       const endpoint = isSignup ? "/api/auth/signup" : "/api/auth/login";
@@ -51,9 +88,16 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       const data = (await response.json()) as AuthActionResponse;
+
+      if (fetchTimerRef.current) {
+        clearTimeout(fetchTimerRef.current);
+        fetchTimerRef.current = null;
+      }
+      abortRef.current = null;
 
       if (!response.ok || !data.ok) {
         setFormError(data.error ?? "Authentication failed. Please try again.");
@@ -68,10 +112,30 @@ export function AuthForm({ mode, nextPath }: AuthFormProps) {
         );
       }
 
+      navTimerRef.current = setTimeout(() => {
+        navTimerRef.current = null;
+        setIsSubmitting(false);
+        setFormError("Taking longer than usual. Please try again.");
+      }, AUTH_NAV_FALLBACK_MS);
+
       router.replace(data.redirectTo ?? "/account");
-      router.refresh();
-    } catch {
-      setFormError("Network error. Please try again.");
+    } catch (err) {
+      if (fetchTimerRef.current) {
+        clearTimeout(fetchTimerRef.current);
+        fetchTimerRef.current = null;
+      }
+      abortRef.current = null;
+
+      if (
+        timedOut ||
+        (err instanceof DOMException && err.name === "AbortError")
+      ) {
+        setFormError(
+          "Sign-in timed out. Please check your connection and try again."
+        );
+      } else {
+        setFormError("Network error. Please try again.");
+      }
       setIsSubmitting(false);
     }
   };

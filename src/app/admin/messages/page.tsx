@@ -1,38 +1,69 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
-import { AdminComingSoonCard } from "@/components/admin/AdminComingSoonCard";
 import { AdminDeniedCard } from "@/components/admin/AdminDeniedCard";
-import { requireAdminOrNull } from "@/lib/auth";
+import { AdminMessagesPanel } from "@/components/admin/AdminMessagesPanel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { getAdminMessagesPageData } from "@/lib/admin-data";
+import { parseAdminMessagesQuery } from "@/lib/admin-validation";
 
 export const metadata: Metadata = {
   title: "Messages",
-  description: "Studio contact inquiry inbox coming soon.",
+  description: "Read visitor inquiries and track studio replies.",
 };
 
-async function MessagesContent() {
-  const admin = await requireAdminOrNull();
-  if (!admin) {
+interface AdminMessagesPageProps {
+  searchParams: Promise<{
+    status?: string | string[];
+    page?: string | string[];
+    id?: string | string[];
+  }>;
+}
+
+async function AdminMessagesContent({ searchParams }: AdminMessagesPageProps) {
+  const params = await searchParams;
+  const { statusFilter, page, selectedId } = parseAdminMessagesQuery(params);
+
+  const result = await getAdminMessagesPageData({
+    statusFilter,
+    page,
+    selectedId,
+  });
+
+  if (result.status === "unauthorized") {
     return <AdminDeniedCard />;
   }
 
+  if (result.status === "error") {
+    return (
+      <div role="alert" className="border-l-4 border-brand bg-paper p-6">
+        <p className="text-sm font-medium text-ink">{result.message}</p>
+      </div>
+    );
+  }
+
   return (
-    <AdminComingSoonCard
-      title="Messages"
-      description="Incoming studio commission requests and visitor contact messages will appear here once the live inbox is connected."
-      icon={Mail}
-    />
+    <div className="space-y-6">
+      <SectionHeading title="Studio Inbox" />
+      <AdminMessagesPanel data={result.data} />
+    </div>
   );
 }
 
-export default function AdminMessagesPage() {
+function AdminMessagesFallback() {
   return (
-    <Suspense
-      fallback={
-        <div className="h-56 border border-ink/10 bg-paper motion-safe:animate-pulse" />
-      }
-    >
-      <MessagesContent />
+    <div className="space-y-4">
+      <div className="h-10 w-56 bg-paper motion-safe:animate-pulse" />
+      <div className="h-80 w-full border border-ink/10 bg-paper motion-safe:animate-pulse" />
+    </div>
+  );
+}
+
+export default function AdminMessagesPage({
+  searchParams,
+}: AdminMessagesPageProps) {
+  return (
+    <Suspense fallback={<AdminMessagesFallback />}>
+      <AdminMessagesContent searchParams={searchParams} />
     </Suspense>
   );
 }

@@ -23,16 +23,20 @@ export function ProductActions({
 }: ProductActionsProps) {
   const cartItems = useCartStore((state) => state.items);
   const cartHydrated = useCartStore((state) => state.hasHydrated);
+  const cartOwnerSynced = useCartStore((state) => state.ownerSynced);
   const addItem = useCartStore((state) => state.addItem);
 
   const wishlistIds = useWishlistStore((state) => state.productIds);
   const wishlistHydrated = useWishlistStore((state) => state.hasHydrated);
+  const wishlistOwnerSynced = useWishlistStore((state) => state.ownerSynced);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
 
-  const inCartQty = cartHydrated
-    ? (cartItems.find((item) => item.productId === productId)?.quantity ?? 0)
-    : 0;
-  const isWishlisted = wishlistHydrated && wishlistIds.includes(productId);
+  const inCartQty =
+    cartHydrated && cartOwnerSynced
+      ? (cartItems.find((item) => item.productId === productId)?.quantity ?? 0)
+      : 0;
+  const isWishlisted =
+    wishlistHydrated && wishlistOwnerSynced && wishlistIds.includes(productId);
 
   const isOutOfStock = stock <= 0;
   const isAtStockCap = !isOutOfStock && inCartQty >= stock;

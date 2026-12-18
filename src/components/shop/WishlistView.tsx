@@ -16,6 +16,8 @@ import type { WishlistProductSummary, WishlistSummaryResponse } from "@/types/ca
 export function WishlistView() {
   const productIds = useWishlistStore((state) => state.productIds);
   const hasHydrated = useWishlistStore((state) => state.hasHydrated);
+  const ownerSynced = useWishlistStore((state) => state.ownerSynced);
+  const storeReady = hasHydrated && ownerSynced;
   const removeFromWishlist = useWishlistStore((state) => state.removeItem);
   const addToCart = useCartStore((state) => state.addItem);
 
@@ -82,7 +84,7 @@ export function WishlistView() {
   }, []);
 
   useEffect(() => {
-    if (!hasHydrated) {
+    if (!storeReady) {
       return;
     }
 
@@ -94,7 +96,7 @@ export function WishlistView() {
       clearTimeout(timer);
       abortRef.current?.abort();
     };
-  }, [hasHydrated, productIds, fetchWishlist]);
+  }, [storeReady, productIds, fetchWishlist]);
 
   const handleMoveToCart = (item: WishlistProductSummary) => {
     if (item.stock <= 0) {
@@ -104,7 +106,7 @@ export function WishlistView() {
     removeFromWishlist(item.id);
   };
 
-  if (!hasHydrated || (isLoading && !summary && productIds.length > 0)) {
+  if (!storeReady || (isLoading && !summary && productIds.length > 0)) {
     return (
       <div
         className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"

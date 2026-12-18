@@ -14,34 +14,13 @@ import { AdminDeniedCard } from "@/components/admin/AdminDeniedCard";
 import { getButtonClasses } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getAdminDashboardData } from "@/lib/admin-data";
+import { ORDER_STATUS_STYLES, formatAdminDate } from "@/lib/admin-ui";
 import { formatPriceInr } from "@/lib/format";
-import type { OrderStatus } from "@/types/database";
 
 export const metadata: Metadata = {
   title: "Dashboard",
   description: "Overview of studio revenue, orders, stock, and inquiries.",
 };
-
-const ORDER_STATUS_STYLES: Record<OrderStatus, string> = {
-  pending: "bg-amber-100 text-amber-900",
-  paid: "bg-emerald-100 text-emerald-900",
-  processing: "bg-sky-100 text-sky-900",
-  shipped: "bg-indigo-100 text-indigo-900",
-  delivered: "bg-emerald-100 text-emerald-950",
-  cancelled: "bg-ink/10 text-ink/70",
-};
-
-function formatShortDate(isoDate: string): string {
-  const parsed = new Date(isoDate);
-  if (Number.isNaN(parsed.getTime())) {
-    return "—";
-  }
-  return new Intl.DateTimeFormat("en-IN", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(parsed);
-}
 
 async function AdminDashboardContent() {
   const result = await getAdminDashboardData();
@@ -186,7 +165,7 @@ async function AdminDashboardContent() {
             href="/admin/orders"
             className="font-heading text-xs font-semibold uppercase tracking-wider text-brand hover:underline"
           >
-            Orders Section
+            View All Orders
           </Link>
         </div>
 
@@ -219,7 +198,12 @@ async function AdminDashboardContent() {
                 {stats.latestOrders.map((order) => (
                   <tr key={order.id} className="hover:bg-paper/60">
                     <td className="px-4 py-3 font-heading font-bold text-ink">
-                      {order.order_number}
+                      <Link
+                        href={`/admin/orders/${order.id}`}
+                        className="hover:text-brand"
+                      >
+                        {order.order_number}
+                      </Link>
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-medium text-ink">
@@ -230,7 +214,7 @@ async function AdminDashboardContent() {
                       </p>
                     </td>
                     <td className="px-4 py-3 text-ink/75">
-                      {formatShortDate(order.created_at)}
+                      {formatAdminDate(order.created_at)}
                     </td>
                     <td className="px-4 py-3">
                       <span

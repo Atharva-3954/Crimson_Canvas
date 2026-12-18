@@ -15,6 +15,9 @@ interface CheckoutViewProps {
   userEmail: string;
 }
 
+const CREATE_ORDER_TIMEOUT_MS = 15_000;
+const NAV_FALLBACK_TIMEOUT_MS = 8_000;
+
 const inputClasses =
   "mt-1.5 block w-full border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink/45 focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 disabled:opacity-60";
 
@@ -26,6 +29,8 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
   const items = useCartStore((state) => state.items);
   const couponCode = useCartStore((state) => state.couponCode);
   const hasHydrated = useCartStore((state) => state.hasHydrated);
+  const ownerSynced = useCartStore((state) => state.ownerSynced);
+  const storeReady = hasHydrated && ownerSynced;
 
   const [customerName, setCustomerName] = useState(userFullName);
   const [customerEmail, setCustomerEmail] = useState(userEmail);
@@ -46,15 +51,51 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
   >({});
 
   const submittingRef = useRef(false);
+  const submitAbortRef = useRef<AbortController | null>(null);
+  const fetchTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const navTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const requestIdRef = useRef(0);
   const abortRef = useRef<AbortController | null>(null);
 
-  // Redirect empty carts back to /cart once hydrated.
+  const clearSubmitTimers = useCallback(() => {
+    if (fetchTimeoutRef.current) {
+      clearTimeout(fetchTimeoutRef.current);
+      fetchTimeoutRef.current = null;
+    }
+    if (navTimeoutRef.current) {
+      clearTimeout(navTimeoutRef.current);
+      navTimeoutRef.current = null;
+    }
+    submitAbortRef.current = null;
+  }, []);
+
   useEffect(() => {
-    if (hasHydrated && items.length === 0) {
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (event.persisted) {
+        submitAbortRef.current?.abort();
+        clearSubmitTimers();
+        submittingRef.current = false;
+        setIsSubmitting(false);
+      }
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+
+    return () => {
+      window.removeEventListener("pageshow", handlePageShow);
+      submitAbortRef.current?.abort();
+      clearSubmitTimers();
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    };
+  }, [clearSubmitTimers]);
+
+  // Redirect empty carts back to /cart once hydrated and owner-synced.
+  useEffect(() => {
+    if (storeReady && items.length === 0) {
       router.replace("/cart");
     }
-  }, [hasHydrated, items.length, router]);
+  }, [storeReady, items.length, router]);
 
   const fetchSummary = useCallback(
     async (currentItems: typeof items, currentCoupon: string) => {
@@ -113,7 +154,7 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
   );
 
   useEffect(() => {
-    if (!hasHydrated || items.length === 0) {
+    if (!storeReady || items.length === 0) {
       return;
     }
 
@@ -125,7 +166,7 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
       clearTimeout(timer);
       abortRef.current?.abort();
     };
-  }, [hasHydrated, items, couponCode, fetchSummary]);
+  }, [storeReady, items, couponCode, fetchSummary]);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -137,6 +178,16 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
     setIsSubmitting(true);
     setFormError(null);
     setFieldErrors({});
+    clearSubmitTimers();
+
+    const controller = new AbortController();
+    submitAbortRef.current = controller;
+    let timedOut = false;
+
+    fetchTimeoutRef.current = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, CREATE_ORDER_TIMEOUT_MS);
 
     try {
       const response = await fetch("/api/checkout/create-order", {
@@ -153,9 +204,16 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
           items,
           couponCode,
         }),
+        signal: controller.signal,
       });
 
       const data = (await response.json()) as CreateOrderResponse;
+
+      if (fetchTimeoutRef.current) {
+        clearTimeout(fetchTimeoutRef.current);
+        fetchTimeoutRef.current = null;
+      }
+      submitAbortRef.current = null;
 
       if (!response.ok || !data.ok || !data.orderNumber) {
         setFormError(data.error ?? "Unable to start checkout. Please try again.");
@@ -165,15 +223,37 @@ export function CheckoutView({ userFullName, userEmail }: CheckoutViewProps) {
         return;
       }
 
+      navTimeoutRef.current = setTimeout(() => {
+        navTimeoutRef.current = null;
+        submittingRef.current = false;
+        setIsSubmitting(false);
+        setFormError("Taking longer than usual. Please try again.");
+      }, NAV_FALLBACK_TIMEOUT_MS);
+
       router.push(`/checkout/pay/${encodeURIComponent(data.orderNumber)}`);
-    } catch {
-      setFormError("Network error while creating your order. Please try again.");
+    } catch (err) {
+      if (fetchTimeoutRef.current) {
+        clearTimeout(fetchTimeoutRef.current);
+        fetchTimeoutRef.current = null;
+      }
+      submitAbortRef.current = null;
+
+      if (
+        timedOut ||
+        (err instanceof DOMException && err.name === "AbortError")
+      ) {
+        setFormError(
+          "Creating your order timed out. Please check your connection and try again."
+        );
+      } else {
+        setFormError("Network error while creating your order. Please try again.");
+      }
       submittingRef.current = false;
       setIsSubmitting(false);
     }
   };
 
-  if (!hasHydrated || items.length === 0 || (isLoadingSummary && !summary)) {
+  if (!storeReady || items.length === 0 || (isLoadingSummary && !summary)) {
     return (
       <div
         className="grid grid-cols-1 gap-8 lg:grid-cols-12"

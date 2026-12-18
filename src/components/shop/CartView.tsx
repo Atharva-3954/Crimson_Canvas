@@ -30,6 +30,8 @@ export function CartView() {
   const items = useCartStore((state) => state.items);
   const couponCode = useCartStore((state) => state.couponCode);
   const hasHydrated = useCartStore((state) => state.hasHydrated);
+  const ownerSynced = useCartStore((state) => state.ownerSynced);
+  const storeReady = hasHydrated && ownerSynced;
   const setQuantity = useCartStore((state) => state.setQuantity);
   const removeItem = useCartStore((state) => state.removeItem);
   const setCouponCode = useCartStore((state) => state.setCouponCode);
@@ -148,7 +150,7 @@ export function CartView() {
   );
 
   useEffect(() => {
-    if (!hasHydrated) {
+    if (!storeReady) {
       return;
     }
 
@@ -160,7 +162,7 @@ export function CartView() {
       clearTimeout(timer);
       abortRef.current?.abort();
     };
-  }, [hasHydrated, items, couponCode, fetchSummary]);
+  }, [storeReady, items, couponCode, fetchSummary]);
 
   const handleApplyCoupon = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -183,7 +185,7 @@ export function CartView() {
     setCouponCode("");
   };
 
-  if (!hasHydrated || (isLoading && !summary && items.length > 0)) {
+  if (!storeReady || (isLoading && !summary && items.length > 0)) {
     return (
       <div
         className="grid grid-cols-1 gap-8 lg:grid-cols-12"

@@ -6,28 +6,64 @@ import type { CartStoredItem } from "@/types/cart";
 
 const MAX_QUANTITY = 99;
 const MAX_ITEMS = 50;
+export const CART_STORAGE_KEY = "crimson-canvas-cart";
+
+let pendingVerifiedCartOwner: string | null | undefined = undefined;
 
 interface CartStoreState {
   items: CartStoredItem[];
   couponCode: string;
+  ownerId: string | null;
   hasHydrated: boolean;
+  ownerSynced: boolean;
   addItem: (productId: string, maxStock?: number) => void;
   setQuantity: (productId: string, quantity: number, maxStock?: number) => void;
   removeItem: (productId: string) => void;
   setCouponCode: (code: string) => void;
   clearCart: () => void;
-  setHasHydrated: (hydrated: boolean) => void;
+  clearForLogout: () => void;
+  syncOwner: (verifiedUserId: string | null) => void;
+  markHydrated: () => void;
+}
+
+function resolveCartOwnership(
+  current: Pick<CartStoreState, "items" | "couponCode" | "ownerId">,
+  verifiedUserId: string | null
+): Pick<CartStoreState, "items" | "couponCode" | "ownerId"> {
+  if (verifiedUserId === null) {
+    if (current.ownerId !== null) {
+      return { items: [], couponCode: "", ownerId: null };
+    }
+    return {
+      items: current.items,
+      couponCode: current.couponCode,
+      ownerId: null,
+    };
+  }
+
+  if (current.ownerId === null || current.ownerId === verifiedUserId) {
+    return {
+      items: current.items,
+      couponCode: current.couponCode,
+      ownerId: verifiedUserId,
+    };
+  }
+
+  // Different user signed in: clear previous user's items and coupon first.
+  return { items: [], couponCode: "", ownerId: verifiedUserId };
 }
 
 /**
- * Persistent client cart store keeping only product IDs, quantities, and optional coupon code.
+ * Persistent client cart store keeping product IDs, quantities, coupon code, and ownerId.
  */
 export const useCartStore = create<CartStoreState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       items: [],
       couponCode: "",
+      ownerId: null,
       hasHydrated: false,
+      ownerSynced: false,
 
       addItem: (productId, maxStock) => {
         if (maxStock !== undefined && maxStock <= 0) {
@@ -99,19 +135,71 @@ export const useCartStore = create<CartStoreState>()(
         set({ items: [], couponCode: "" });
       },
 
-      setHasHydrated: (hydrated) => {
-        set({ hasHydrated: hydrated });
+      clearForLogout: () => {
+        pendingVerifiedCartOwner = null;
+        set({
+          items: [],
+          couponCode: "",
+          ownerId: null,
+          ownerSynced: true,
+        });
+        useCartStore.persist.clearStorage();
+      },
+
+      syncOwner: (verifiedUserId) => {
+        pendingVerifiedCartOwner = verifiedUserId;
+        const state = get();
+        if (!state.hasHydrated) {
+          return;
+        }
+
+        const next = resolveCartOwnership(state, verifiedUserId);
+        const ownerChangedToGuestAfterAuth =
+          verifiedUserId === null && state.ownerId !== null;
+
+        set({
+          ...next,
+          ownerSynced: true,
+        });
+
+        if (ownerChangedToGuestAfterAuth) {
+          useCartStore.persist.clearStorage();
+        }
+      },
+
+      markHydrated: () => {
+        const state = get();
+        if (pendingVerifiedCartOwner !== undefined) {
+          const verifiedUserId = pendingVerifiedCartOwner;
+          const next = resolveCartOwnership(state, verifiedUserId);
+          const shouldClearStorage =
+            verifiedUserId === null && state.ownerId !== null;
+
+          set({
+            ...next,
+            hasHydrated: true,
+            ownerSynced: true,
+          });
+
+          if (shouldClearStorage) {
+            useCartStore.persist.clearStorage();
+          }
+          return;
+        }
+
+        set({ hasHydrated: true });
       },
     }),
     {
-      name: "crimson-canvas-cart",
+      name: CART_STORAGE_KEY,
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({
         items: state.items,
         couponCode: state.couponCode,
+        ownerId: state.ownerId,
       }),
       onRehydrateStorage: () => (state) => {
-        state?.setHasHydrated(true);
+        state?.markHydrated();
       },
     }
   )

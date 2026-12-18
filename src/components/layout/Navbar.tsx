@@ -16,11 +16,21 @@ import {
 import { BrandMark } from "@/components/layout/BrandMark";
 import { NAV_ITEMS, isRouteActive } from "@/lib/navigation";
 import { MAX_SEARCH_LENGTH, buildShopUrl } from "@/lib/shop";
-import { useCartStore } from "@/lib/store/useCartStore";
-import { useWishlistStore } from "@/lib/store/useWishlistStore";
+import {
+  AUTH_SYNC_CHANNEL_NAME,
+  clearStoresAndStorageOnLogout,
+  fetchServerVerifiedUserId,
+  syncStoresWithVerifiedUser,
+} from "@/lib/store/auth-sync";
+import { CART_STORAGE_KEY, useCartStore } from "@/lib/store/useCartStore";
+import {
+  WISHLIST_STORAGE_KEY,
+  useWishlistStore,
+} from "@/lib/store/useWishlistStore";
 import type { AuthUserSummary } from "@/types/auth";
 
 const ACCOUNT_MENU_KEY = "__account__";
+const SESSION_CHECK_COOLDOWN_MS = 2_000;
 
 interface NavbarProps {
   initialUser?: AuthUserSummary | null;
@@ -49,13 +59,17 @@ export function Navbar({ initialUser = null }: NavbarProps) {
 
   const cartItems = useCartStore((state) => state.items);
   const cartHydrated = useCartStore((state) => state.hasHydrated);
+  const cartOwnerSynced = useCartStore((state) => state.ownerSynced);
   const wishlistIds = useWishlistStore((state) => state.productIds);
   const wishlistHydrated = useWishlistStore((state) => state.hasHydrated);
+  const wishlistOwnerSynced = useWishlistStore((state) => state.ownerSynced);
 
-  const cartCount = cartHydrated
-    ? cartItems.reduce((sum, item) => sum + item.quantity, 0)
-    : 0;
-  const wishlistCount = wishlistHydrated ? wishlistIds.length : 0;
+  const cartCount =
+    cartHydrated && cartOwnerSynced
+      ? cartItems.reduce((sum, item) => sum + item.quantity, 0)
+      : 0;
+  const wishlistCount =
+    wishlistHydrated && wishlistOwnerSynced ? wishlistIds.length : 0;
 
   const navRef = useRef<HTMLElement | null>(null);
   const mobileButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -64,6 +78,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
   const mobileSearchButtonRef = useRef<HTMLButtonElement | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const authChannelRef = useRef<BroadcastChannel | null>(null);
+  const currentUserIdRef = useRef<string | null>(initialUser?.id ?? null);
+  const verifyInFlightRef = useRef<Promise<void> | null>(null);
+  const lastSessionCheckRef = useRef<number>(0);
 
   const nextInitialKey = initialUser
     ? `${initialUser.id}:${initialUser.role}`
@@ -82,17 +100,101 @@ export function Navbar({ initialUser = null }: NavbarProps) {
     setSearchOpen(false);
   }
 
+  const verifiedUserId = user?.id ?? null;
+
+  useEffect(() => {
+    currentUserIdRef.current = verifiedUserId;
+    syncStoresWithVerifiedUser(verifiedUserId);
+  }, [verifiedUserId]);
+
   useEffect(() => {
     const handleAuthChange = (event: Event) => {
       const customEvent = event as CustomEvent<AuthUserSummary | null>;
-      setUser(customEvent.detail ?? null);
+      const nextUser = customEvent.detail ?? null;
+      currentUserIdRef.current = nextUser?.id ?? null;
+      setUser(nextUser);
+      if (nextUser) {
+        channel?.postMessage({ type: "auth-changed" });
+      }
     };
 
+    const verifyAndReconcileSession = (force = false) => {
+      const now = Date.now();
+      if (!force && now - lastSessionCheckRef.current < SESSION_CHECK_COOLDOWN_MS) {
+        return;
+      }
+      if (verifyInFlightRef.current) {
+        return;
+      }
+
+      lastSessionCheckRef.current = now;
+      const promise = (async () => {
+        const serverUserId = await fetchServerVerifiedUserId();
+        if (serverUserId === undefined) {
+          return;
+        }
+
+        syncStoresWithVerifiedUser(serverUserId);
+
+        if (serverUserId !== currentUserIdRef.current) {
+          currentUserIdRef.current = serverUserId;
+          if (serverUserId === null) {
+            setUser(null);
+          }
+          router.refresh();
+        }
+      })().finally(() => {
+        verifyInFlightRef.current = null;
+      });
+
+      verifyInFlightRef.current = promise;
+    };
+
+    const handleStorage = (event: StorageEvent) => {
+      if (
+        event.key === null ||
+        event.key === CART_STORAGE_KEY ||
+        event.key === WISHLIST_STORAGE_KEY
+      ) {
+        verifyAndReconcileSession(true);
+      }
+    };
+
+    const handleFocus = () => {
+      verifyAndReconcileSession(false);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        verifyAndReconcileSession(false);
+      }
+    };
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      channel = new BroadcastChannel(AUTH_SYNC_CHANNEL_NAME);
+      authChannelRef.current = channel;
+      channel.onmessage = () => {
+        verifyAndReconcileSession(true);
+      };
+    }
+
     window.addEventListener("crimson-auth-changed", handleAuthChange);
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener("focus", handleFocus);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     return () => {
       window.removeEventListener("crimson-auth-changed", handleAuthChange);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("focus", handleFocus);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+      if (channel) {
+        channel.close();
+      }
+      authChannelRef.current = null;
     };
-  }, []);
+  }, [router]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -244,12 +346,17 @@ export function Navbar({ initialUser = null }: NavbarProps) {
     setIsLoggingOut(true);
     try {
       await fetch("/api/auth/logout", { method: "POST" });
+      currentUserIdRef.current = null;
+      clearStoresAndStorageOnLogout();
+      authChannelRef.current?.postMessage({ type: "auth-changed" });
       setUser(null);
       window.dispatchEvent(
         new CustomEvent("crimson-auth-changed", { detail: null })
       );
       closeAllMenus();
-      router.push("/");
+      if (!isRouteActive(pathname, "/checkout")) {
+        router.push("/");
+      }
       router.refresh();
     } finally {
       setIsLoggingOut(false);

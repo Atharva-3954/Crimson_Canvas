@@ -1,6 +1,10 @@
 import { z } from "zod";
+import type { AdminReviewFilter } from "@/types/admin";
+import type { MessageStatus, OrderStatus } from "@/types/database";
 
 export const ADMIN_PRODUCTS_PAGE_SIZE = 10;
+export const ADMIN_ORDERS_PAGE_SIZE = 10;
+export const ADMIN_MESSAGES_PAGE_SIZE = 12;
 export const ADMIN_LOW_STOCK_THRESHOLD = 3;
 export const PRODUCT_IMAGE_MAX_BYTES = 2 * 1024 * 1024;
 export const PRODUCT_IMAGE_MAX_MB_LABEL = "2 MB";
@@ -57,6 +61,38 @@ export function parseRupeesToPaise(input: string): number | null {
   if (
     !Number.isSafeInteger(paise) ||
     paise <= 0 ||
+    paise > MAX_PRODUCT_PRICE_INR * 100
+  ) {
+    return null;
+  }
+
+  return paise;
+}
+
+/**
+ * Converts an optional rupee string (including "0" or blank) into non-negative integer paise.
+ */
+export function parseNonNegativeRupeesToPaise(input: string): number | null {
+  const trimmed = input.trim();
+  if (trimmed === "") {
+    return 0;
+  }
+  if (!RUPEE_DECIMAL_REGEX.test(trimmed)) {
+    return null;
+  }
+
+  const [wholePart, fracPart = ""] = trimmed.split(".");
+  const whole = Number.parseInt(wholePart, 10);
+  const fraction = Number.parseInt(fracPart.padEnd(2, "0"), 10);
+
+  if (!Number.isSafeInteger(whole) || !Number.isSafeInteger(fraction)) {
+    return null;
+  }
+
+  const paise = whole * 100 + fraction;
+  if (
+    !Number.isSafeInteger(paise) ||
+    paise < 0 ||
     paise > MAX_PRODUCT_PRICE_INR * 100
   ) {
     return null;
@@ -252,3 +288,258 @@ export function parseAdminProductsQuery(params: {
 
   return { query, page };
 }
+
+export const ORDER_STATUS_VALUES: readonly OrderStatus[] = [
+  "pending",
+  "paid",
+  "processing",
+  "shipped",
+  "delivered",
+  "cancelled",
+];
+
+/**
+ * Strict server-enforced fulfilment transitions.
+ * Pending orders remain locked so admins cannot confirm payments manually
+ * or bypass stock reservation; cancelled and delivered orders are terminal.
+ */
+export const ORDER_STATUS_TRANSITIONS: Record<
+  OrderStatus,
+  readonly OrderStatus[]
+> = {
+  pending: [],
+  paid: ["processing", "cancelled"],
+  processing: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: [],
+  cancelled: [],
+};
+
+export function isValidOrderStatus(value: string): value is OrderStatus {
+  return ORDER_STATUS_VALUES.includes(value as OrderStatus);
+}
+
+export function getAllowedOrderTransitions(
+  current: OrderStatus
+): readonly OrderStatus[] {
+  return ORDER_STATUS_TRANSITIONS[current] ?? [];
+}
+
+export function canTransitionOrderStatus(
+  fromStatus: OrderStatus,
+  toStatus: OrderStatus
+): boolean {
+  return getAllowedOrderTransitions(fromStatus).includes(toStatus);
+}
+
+function parsePositivePage(rawPage?: string | string[]): number {
+  const single = Array.isArray(rawPage) ? rawPage[0] : rawPage;
+  if (typeof single === "string" && /^\d+$/.test(single.trim())) {
+    const parsed = Number.parseInt(single.trim(), 10);
+    if (Number.isSafeInteger(parsed) && parsed >= 1) {
+      return Math.min(parsed, 1000);
+    }
+  }
+  return 1;
+}
+
+/**
+ * Parses URL search, status filter, and page parameters for admin orders.
+ */
+export function parseAdminOrdersQuery(params: {
+  q?: string | string[];
+  status?: string | string[];
+  page?: string | string[];
+}): { query: string; statusFilter: "all" | OrderStatus; page: number } {
+  const rawQuery = Array.isArray(params.q) ? params.q[0] : params.q;
+  const rawStatus = Array.isArray(params.status)
+    ? params.status[0]
+    : params.status;
+
+  const query = typeof rawQuery === "string" ? rawQuery.trim().slice(0, 80) : "";
+  const statusFilter: "all" | OrderStatus =
+    typeof rawStatus === "string" && isValidOrderStatus(rawStatus.trim())
+      ? (rawStatus.trim() as OrderStatus)
+      : "all";
+
+  return {
+    query,
+    statusFilter,
+    page: parsePositivePage(params.page),
+  };
+}
+
+export const MESSAGE_STATUS_VALUES: readonly MessageStatus[] = [
+  "new",
+  "read",
+  "replied",
+  "archived",
+];
+
+export function isValidMessageStatus(value: string): value is MessageStatus {
+  return MESSAGE_STATUS_VALUES.includes(value as MessageStatus);
+}
+
+/**
+ * Parses URL status filter, page, and selected message UUID for admin messages.
+ */
+export function parseAdminMessagesQuery(params: {
+  status?: string | string[];
+  page?: string | string[];
+  id?: string | string[];
+}): {
+  statusFilter: "all" | MessageStatus;
+  page: number;
+  selectedId: string | null;
+} {
+  const rawStatus = Array.isArray(params.status)
+    ? params.status[0]
+    : params.status;
+  const rawId = Array.isArray(params.id) ? params.id[0] : params.id;
+
+  const statusFilter: "all" | MessageStatus =
+    typeof rawStatus === "string" && isValidMessageStatus(rawStatus.trim())
+      ? (rawStatus.trim() as MessageStatus)
+      : "all";
+
+  const selectedId =
+    typeof rawId === "string" && isValidUuid(rawId) ? rawId.trim() : null;
+
+  return {
+    statusFilter,
+    page: parsePositivePage(params.page),
+    selectedId,
+  };
+}
+
+/**
+ * Parses filter tab for admin reviews.
+ */
+export function parseAdminReviewsQuery(params: {
+  filter?: string | string[];
+}): { filter: AdminReviewFilter } {
+  const rawFilter = Array.isArray(params.filter)
+    ? params.filter[0]
+    : params.filter;
+  if (rawFilter === "pending" || rawFilter === "approved") {
+    return { filter: rawFilter };
+  }
+  return { filter: "all" };
+}
+
+export const COUPON_CODE_REGEX = /^[A-Z0-9_-]{3,32}$/;
+export const MAX_COUPON_USES = 1_000_000;
+
+export function normalizeCouponCode(value: string): string {
+  return value.trim().toUpperCase();
+}
+
+export function parsePositiveWholeNumber(input: string): number | null {
+  const trimmed = input.trim();
+  if (!WHOLE_NUMBER_REGEX.test(trimmed)) {
+    return null;
+  }
+  const parsed = Number.parseInt(trimmed, 10);
+  if (!Number.isSafeInteger(parsed) || parsed <= 0) {
+    return null;
+  }
+  return parsed;
+}
+
+export function parseOptionalExpiryIso(input: string): {
+  ok: boolean;
+  iso: string | null;
+} {
+  const trimmed = input.trim();
+  if (!trimmed) {
+    return { ok: true, iso: null };
+  }
+  const parsed = new Date(trimmed);
+  if (Number.isNaN(parsed.getTime())) {
+    return { ok: false, iso: null };
+  }
+  return { ok: true, iso: parsed.toISOString() };
+}
+
+/**
+ * Formats an ISO timestamp for an HTML datetime-local input using local time.
+ */
+export function formatIsoToDatetimeLocalInput(iso: string | null): string {
+  if (!iso) {
+    return "";
+  }
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) {
+    return "";
+  }
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  const hours = String(date.getHours()).padStart(2, "0");
+  const minutes = String(date.getMinutes()).padStart(2, "0");
+  return `${year}-${month}-${day}T${hours}:${minutes}`;
+}
+
+export const adminCouponFormSchema = z
+  .object({
+    code: z
+      .string()
+      .transform((value) => normalizeCouponCode(value))
+      .refine((value) => COUPON_CODE_REGEX.test(value), {
+        message:
+          "Use 3 to 32 uppercase letters, numbers, hyphens, or underscores.",
+      }),
+    discountType: z.enum(["percent", "fixed_paise"], {
+      message: "Choose either percentage or fixed ₹ discount.",
+    }),
+    discountValue: z.string().trim().min(1, "Enter a discount value."),
+    minOrderInr: z
+      .string()
+      .trim()
+      .refine((value) => parseNonNegativeRupeesToPaise(value) !== null, {
+        message: "Enter a valid non-negative minimum order amount in ₹.",
+      }),
+    maxUses: z
+      .string()
+      .trim()
+      .refine(
+        (value) => {
+          if (!value) {
+            return true;
+          }
+          const parsed = parsePositiveWholeNumber(value);
+          return parsed !== null && parsed <= MAX_COUPON_USES;
+        },
+        {
+          message: `Leave blank for unlimited, or enter a whole number up to ${MAX_COUPON_USES.toLocaleString("en-IN")}.`,
+        }
+      ),
+    expiresAt: z
+      .string()
+      .trim()
+      .refine((value) => parseOptionalExpiryIso(value).ok, {
+        message: "Enter a valid expiry date and time.",
+      }),
+    isActive: z.boolean(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.discountType === "percent") {
+      const percent = parsePositiveWholeNumber(data.discountValue);
+      if (percent === null || percent < 1 || percent > 100) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["discountValue"],
+          message: "Percentage discount must be a whole number from 1 to 100.",
+        });
+      }
+    } else {
+      const paise = parseRupeesToPaise(data.discountValue);
+      if (paise === null) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["discountValue"],
+          message: `Enter a valid fixed amount in ₹ up to ₹${MAX_PRODUCT_PRICE_INR.toLocaleString("en-IN")}.`,
+        });
+      }
+    }
+  });
