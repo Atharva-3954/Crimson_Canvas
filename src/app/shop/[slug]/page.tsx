@@ -7,6 +7,7 @@ import { AlertCircle, ArrowLeft } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { ListSyncNotice } from "@/components/shop/ListSyncNotice";
 import { ProductActions } from "@/components/shop/ProductActions";
+import { ProductReviewsSection } from "@/components/shop/ProductReviewsSection";
 import { getButtonClasses } from "@/components/ui/Button";
 import { formatPriceInr } from "@/lib/format";
 import { getActiveProductBySlug } from "@/lib/products";
@@ -203,6 +204,14 @@ async function ProductDetailContent({ params }: ProductPageProps) {
               <ListSyncNotice scope="both" />
             </div>
           </div>
+
+          <Suspense
+            fallback={
+              <div className="mt-14 h-48 border border-ink/10 bg-paper motion-safe:animate-pulse" />
+            }
+          >
+            <ProductReviewsSection productId={product.id} />
+          </Suspense>
         </div>
       </section>
     </>

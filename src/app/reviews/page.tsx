@@ -1,45 +1,18 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Star } from "lucide-react";
+import Link from "next/link";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { StarRating } from "@/components/ui/StarRating";
 import { REVIEWS_LIST } from "@/lib/pages-data";
-import { createClient } from "@/lib/supabase/server";
-import type { ReviewRow } from "@/types/database";
+import { getApprovedStudioReviews } from "@/lib/reviews";
 
 export const metadata: Metadata = {
   title: "Reviews | Crimson Canvas",
   description:
     "Read collector and interior designer reflections on Crimson Canvas paintings and framing.",
 };
-
-const STAR_SLOTS = [1, 2, 3, 4, 5] as const;
-
-type PublicReviewItem = Pick<
-  ReviewRow,
-  "id" | "reviewer_name" | "reviewer_role" | "rating" | "comment"
->;
-
-function StarRating({ rating }: { rating: number }) {
-  return (
-    <div
-      role="img"
-      aria-label={`Rated ${rating} out of 5 stars`}
-      className="flex items-center gap-1"
-    >
-      {STAR_SLOTS.map((slot) => (
-        <Star
-          key={slot}
-          aria-hidden="true"
-          className={`h-4 w-4 ${
-            slot <= rating ? "fill-brand text-brand" : "text-ink/25"
-          }`}
-        />
-      ))}
-    </div>
-  );
-}
 
 function getReviewerInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -53,22 +26,7 @@ function getReviewerInitials(name: string): string {
 }
 
 async function ApprovedReviewsGrid() {
-  let dbReviews: PublicReviewItem[] = [];
-
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase
-      .from("reviews")
-      .select("id, reviewer_name, reviewer_role, rating, comment")
-      .eq("is_approved", true)
-      .order("created_at", { ascending: false });
-
-    if (!error && data && data.length > 0) {
-      dbReviews = data as PublicReviewItem[];
-    }
-  } catch {
-    dbReviews = [];
-  }
+  const dbReviews = await getApprovedStudioReviews();
 
   if (dbReviews.length > 0) {
     return (
@@ -80,9 +38,20 @@ async function ApprovedReviewsGrid() {
           >
             <div>
               <StarRating rating={review.rating} />
-              <p className="mt-4 text-sm leading-relaxed text-ink/85 sm:text-base">
-                &ldquo;{review.comment}&rdquo;
+              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink/85 sm:text-base">
+                {review.comment}
               </p>
+              {review.productTitle && review.productSlug ? (
+                <p className="mt-3 text-xs text-ink/65">
+                  Artwork:{" "}
+                  <Link
+                    href={`/shop/${review.productSlug}`}
+                    className="font-medium text-brand hover:underline"
+                  >
+                    {review.productTitle}
+                  </Link>
+                </p>
+              ) : null}
             </div>
 
             <div className="mt-6 flex items-center gap-3.5 border-t border-ink/10 pt-4">
@@ -90,14 +59,14 @@ async function ApprovedReviewsGrid() {
                 aria-hidden="true"
                 className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-ink/15 bg-white font-heading text-sm font-bold text-brand"
               >
-                {getReviewerInitials(review.reviewer_name)}
+                {getReviewerInitials(review.reviewerName)}
               </div>
               <div className="min-w-0">
                 <h2 className="font-heading text-base font-bold uppercase tracking-wide text-ink">
-                  {review.reviewer_name}
+                  {review.reviewerName}
                 </h2>
-                {review.reviewer_role ? (
-                  <p className="text-xs text-ink/65">{review.reviewer_role}</p>
+                {review.reviewerRole ? (
+                  <p className="text-xs text-ink/65">{review.reviewerRole}</p>
                 ) : null}
               </div>
             </div>
