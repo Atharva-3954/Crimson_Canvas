@@ -51,7 +51,7 @@ async function EditCouponContent({ params }: EditCouponPageProps) {
           <span>Back to Coupons</span>
         </Link>
         <div className="mt-3">
-          <SectionHeading title={`Edit Coupon · ${result.data.code}`} />
+          <SectionHeading title={`Edit Coupon · ${result.data.code}`} as="h1" />
         </div>
       </div>
 

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     template: "%s | Studio Admin | Crimson Canvas",
   },
   description: "Crimson Canvas studio administration area.",
+  robots: { index: false, follow: false },
 };
 
 async function AdminLayoutGate({ children }: { children: React.ReactNode }) {

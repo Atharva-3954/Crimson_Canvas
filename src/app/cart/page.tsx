@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Cart | Crimson Canvas",
   description:
     "Review your selected paintings, update quantities, apply a coupon, and view server-calculated INR totals.",
+  robots: { index: false, follow: false },
 };
 
 export default function CartPage() {

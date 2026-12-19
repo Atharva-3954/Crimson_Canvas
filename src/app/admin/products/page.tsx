@@ -42,7 +42,7 @@ async function AdminProductsContent({
 
   return (
     <div className="space-y-6">
-      <SectionHeading title="Paintings Catalog" />
+      <SectionHeading title="Paintings Catalog" as="h1" />
       <AdminProductsTable
         data={result.data}
         savedBanner={typeof rawSaved === "string" ? rawSaved : undefined}

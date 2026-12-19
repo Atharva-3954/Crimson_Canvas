@@ -37,7 +37,7 @@ export function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <div className="border-t border-ink/10 p-5">
-          <p className="font-heading text-xs font-medium uppercase tracking-widest text-brand">
+          <p className="font-heading text-xs font-medium uppercase tracking-widest text-brand-text">
             {product.category}
           </p>
           <h2 className="mt-1 font-heading text-xl font-bold uppercase tracking-wide text-ink transition-colors group-hover:text-brand motion-reduce:transition-none">

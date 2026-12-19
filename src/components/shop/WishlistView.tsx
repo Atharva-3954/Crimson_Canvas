@@ -237,7 +237,7 @@ export function WishlistView() {
                 </div>
 
                 <div className="border-t border-ink/10 p-5">
-                  <p className="font-heading text-xs uppercase tracking-widest text-brand">
+                  <p className="font-heading text-xs uppercase tracking-widest text-brand-text">
                     {item.category}
                   </p>
                   <h2 className="mt-1 font-heading text-xl font-bold uppercase tracking-wide text-ink hover:text-brand">
@@ -266,7 +266,7 @@ export function WishlistView() {
                   size="sm"
                   aria-label={`Remove ${item.title} from wishlist`}
                   onClick={() => removeFromWishlist(item.id)}
-                  className="gap-1.5"
+                  className="min-h-11 min-w-11 gap-1.5"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </Button>

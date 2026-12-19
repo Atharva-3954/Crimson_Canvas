@@ -505,8 +505,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
             aria-controls="navbar-search-bar"
             aria-label={searchOpen ? "Close search" : "Search paintings"}
             title={searchOpen ? "Close search" : "Search paintings"}
-            className={`cursor-pointer p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              searchOpen ? "text-brand" : "text-white/85 hover:text-brand"
+            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              searchOpen
+                ? "text-brand-on-dark"
+                : "text-white/85 hover:text-brand-on-dark"
             }`}
           >
             {searchOpen ? (
@@ -523,10 +525,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
                 onClick={closeAllMenus}
                 aria-label={`Wishlist (${wishlistCount} items)`}
                 title="Wishlist"
-                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`relative inline-flex h-11 w-11 items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   isRouteActive(pathname, "/wishlist")
-                    ? "text-brand"
-                    : "text-white/85 hover:text-brand"
+                    ? "text-brand-on-dark"
+                    : "text-white/85 hover:text-brand-on-dark"
                 }`}
               >
                 <Heart className="h-5 w-5" aria-hidden="true" />
@@ -542,10 +544,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
                 onClick={closeAllMenus}
                 aria-label={`Cart (${cartCount} items)`}
                 title="Cart"
-                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`relative inline-flex h-11 w-11 items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   isRouteActive(pathname, "/cart")
-                    ? "text-brand"
-                    : "text-white/85 hover:text-brand"
+                    ? "text-brand-on-dark"
+                    : "text-white/85 hover:text-brand-on-dark"
                 }`}
               >
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
@@ -679,8 +681,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
             aria-controls="navbar-search-bar"
             aria-label={searchOpen ? "Close search" : "Search paintings"}
             title={searchOpen ? "Close search" : "Search paintings"}
-            className={`cursor-pointer p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
-              searchOpen ? "text-brand" : "text-white/85 hover:text-brand"
+            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+              searchOpen
+                ? "text-brand-on-dark"
+                : "text-white/85 hover:text-brand-on-dark"
             }`}
           >
             {searchOpen ? (
@@ -696,10 +700,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
                 href="/wishlist"
                 onClick={closeAllMenus}
                 aria-label={`Wishlist (${wishlistCount} items)`}
-                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`relative inline-flex h-11 w-11 items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   isRouteActive(pathname, "/wishlist")
-                    ? "text-brand"
-                    : "text-white/85 hover:text-brand"
+                    ? "text-brand-on-dark"
+                    : "text-white/85 hover:text-brand-on-dark"
                 }`}
               >
                 <Heart className="h-5 w-5" aria-hidden="true" />
@@ -714,10 +718,10 @@ export function Navbar({ initialUser = null }: NavbarProps) {
                 href="/cart"
                 onClick={closeAllMenus}
                 aria-label={`Cart (${cartCount} items)`}
-                className={`relative p-2 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                className={`relative inline-flex h-11 w-11 items-center justify-center transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
                   isRouteActive(pathname, "/cart")
-                    ? "text-brand"
-                    : "text-white/85 hover:text-brand"
+                    ? "text-brand-on-dark"
+                    : "text-white/85 hover:text-brand-on-dark"
                 }`}
               >
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
@@ -740,7 +744,7 @@ export function Navbar({ initialUser = null }: NavbarProps) {
               setSearchOpen(false);
               setMobileOpen((open) => !open);
             }}
-            className="cursor-pointer p-2 text-white transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-white transition-colors hover:text-brand-on-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           >
             {mobileOpen ? (
               <X className="h-6 w-6" aria-hidden="true" />
@@ -829,9 +833,9 @@ export function Navbar({ initialUser = null }: NavbarProps) {
                                 href={subItem.href}
                                 aria-current={active ? "page" : undefined}
                                 onClick={closeAllMenus}
-                                className={`block py-2 text-sm transition-colors ${
+                                className={`flex min-h-11 items-center py-2 text-sm transition-colors ${
                                   active
-                                    ? "font-medium text-brand"
+                                    ? "font-medium text-brand-on-dark"
                                     : "text-white/80 hover:text-white"
                                 }`}
                               >

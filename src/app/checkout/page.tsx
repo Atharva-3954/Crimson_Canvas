@@ -7,6 +7,7 @@ import { requireAuth } from "@/lib/auth";
 export const metadata: Metadata = {
   title: "Checkout | Crimson Canvas",
   description: "Review your shipping details and proceed to test payment.",
+  robots: { index: false, follow: false },
 };
 
 async function CheckoutContent() {

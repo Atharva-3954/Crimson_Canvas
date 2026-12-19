@@ -12,6 +12,7 @@ import type { OrderRow } from "@/types/database";
 export const metadata: Metadata = {
   title: "My Orders | Crimson Canvas",
   description: "View orders placed with your Crimson Canvas account.",
+  robots: { index: false, follow: false },
 };
 
 type AccountOrderSummary = Pick<

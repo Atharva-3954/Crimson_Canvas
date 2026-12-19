@@ -43,7 +43,7 @@ async function AdminOrdersContent({ searchParams }: AdminOrdersPageProps) {
 
   return (
     <div className="space-y-6">
-      <SectionHeading title="Studio Orders" />
+      <SectionHeading title="Studio Orders" as="h1" />
       <AdminOrdersTable data={result.data} />
     </div>
   );

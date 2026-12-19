@@ -9,6 +9,7 @@ import { requireAuth } from "@/lib/auth";
 export const metadata: Metadata = {
   title: "My Account | Crimson Canvas",
   description: "Manage your Crimson Canvas account and view your orders.",
+  robots: { index: false, follow: false },
 };
 
 async function AccountContent() {

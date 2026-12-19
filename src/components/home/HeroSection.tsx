@@ -30,7 +30,7 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-8 px-4 py-16 sm:px-6 sm:py-24">
         <div className="max-w-xl">
-          <p className="inline-flex items-center gap-2 font-heading text-xs font-medium uppercase tracking-[0.2em] text-brand sm:text-sm">
+          <p className="inline-flex items-center gap-2 font-heading text-xs font-medium uppercase tracking-[0.2em] text-brand-on-dark sm:text-sm">
             <span aria-hidden="true" className="inline-block h-2 w-2 rotate-45 bg-brand" />
             {HERO_CONTENT.eyebrow}
           </p>

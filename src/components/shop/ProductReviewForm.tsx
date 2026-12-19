@@ -186,9 +186,9 @@ export function ProductReviewForm({
                 aria-pressed={selected}
                 aria-label={`${value} ${value === 1 ? "star" : "stars"}`}
                 onClick={() => setRating(value)}
-                className={`inline-flex cursor-pointer items-center gap-1 border px-3 py-1.5 font-heading text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60 ${
+                className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 border px-3 py-2 font-heading text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60 ${
                   selected
-                    ? "border-brand bg-white text-brand"
+                    ? "border-brand bg-white text-brand-text"
                     : "border-ink/20 bg-white text-ink/75 hover:border-brand"
                 }`}
               >

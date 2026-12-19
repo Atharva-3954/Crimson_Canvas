@@ -14,6 +14,7 @@ import type { RawSearchParams } from "@/types/shop";
 export const metadata: Metadata = {
   title: "Order Confirmed | Crimson Canvas",
   description: "Order confirmation and summary for your Crimson Canvas order.",
+  robots: { index: false, follow: false },
 };
 
 interface SuccessPageProps {

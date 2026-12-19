@@ -14,6 +14,7 @@ import type { OrderItemRow, OrderRow } from "@/types/database";
 export const metadata: Metadata = {
   title: "Test Payment | Crimson Canvas",
   description: "Test payment confirmation for your Crimson Canvas order.",
+  robots: { index: false, follow: false },
 };
 
 interface PayPageProps {

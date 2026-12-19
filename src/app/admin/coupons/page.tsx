@@ -35,7 +35,7 @@ async function AdminCouponsContent({ searchParams }: AdminCouponsPageProps) {
 
   return (
     <div className="space-y-6">
-      <SectionHeading title="Discount Coupons" />
+      <SectionHeading title="Discount Coupons" as="h1" />
       <AdminCouponsTable
         items={result.data.items}
         savedBanner={typeof rawSaved === "string" ? rawSaved : undefined}

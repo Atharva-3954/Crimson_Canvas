@@ -2,6 +2,8 @@
 
 :root {
   --color-brand: #e8392f;
+  --color-brand-text: #b9241c;
+  --color-brand-on-dark: #ff6b63;
   --color-ink: #1c1c1c;
   --color-paper: #f7f7f7;
   --color-white: #ffffff;
@@ -9,6 +11,8 @@
 
 @theme inline {
   --color-brand: var(--color-brand);
+  --color-brand-text: var(--color-brand-text);
+  --color-brand-on-dark: var(--color-brand-on-dark);
   --color-ink: var(--color-ink);
   --color-paper: var(--color-paper);
   --color-white: var(--color-white);
@@ -17,10 +21,21 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--color-white);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
   }
 
   h1,
@@ -30,5 +45,17 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
   }
 }

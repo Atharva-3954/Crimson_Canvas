@@ -43,7 +43,7 @@ async function AdminMessagesContent({ searchParams }: AdminMessagesPageProps) {
 
   return (
     <div className="space-y-6">
-      <SectionHeading title="Studio Inbox" />
+      <SectionHeading title="Studio Inbox" as="h1" />
       <AdminMessagesPanel data={result.data} />
     </div>
   );

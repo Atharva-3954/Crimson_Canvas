@@ -5,6 +5,7 @@ import { WishlistView } from "@/components/shop/WishlistView";
 export const metadata: Metadata = {
   title: "Wishlist | Crimson Canvas",
   description: "View your saved favourite paintings and move them to your cart.",
+  robots: { index: false, follow: false },
 };
 
 export default function WishlistPage() {

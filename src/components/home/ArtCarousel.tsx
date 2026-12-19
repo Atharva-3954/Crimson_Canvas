@@ -80,7 +80,7 @@ export function ArtCarousel({
             type="button"
             onClick={scrollPrev}
             aria-label="Previous artwork"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-ink/20 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-ink/20 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
           >
             <ChevronLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -88,7 +88,7 @@ export function ArtCarousel({
             type="button"
             onClick={scrollNext}
             aria-label="Next artwork"
-            className="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-ink/20 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-ink/20 bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand motion-reduce:transition-none"
           >
             <ChevronRight className="h-5 w-5" aria-hidden="true" />
           </button>

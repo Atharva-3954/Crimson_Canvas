@@ -30,7 +30,7 @@ async function NewCouponContent() {
           <span>Back to Coupons</span>
         </Link>
         <div className="mt-3">
-          <SectionHeading title="Create Coupon" />
+          <SectionHeading title="Create Coupon" as="h1" />
         </div>
       </div>
 

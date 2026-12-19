@@ -53,7 +53,7 @@ async function AdminOrderDetailContent({ params }: AdminOrderDetailPageProps) {
         </Link>
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading title={`Order ${order.order_number}`} />
+          <SectionHeading title={`Order ${order.order_number}`} as="h1" />
           <p className="text-xs text-ink/60">
             Placed {formatAdminDateTime(order.created_at)}
           </p>

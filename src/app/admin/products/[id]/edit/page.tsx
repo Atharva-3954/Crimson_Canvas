@@ -51,7 +51,7 @@ async function EditProductContent({ params }: EditProductPageProps) {
           <span>Back to Products</span>
         </Link>
         <div className="mt-3">
-          <SectionHeading title="Edit Painting" />
+          <SectionHeading title="Edit Painting" as="h1" />
         </div>
       </div>
 

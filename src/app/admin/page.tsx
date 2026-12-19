@@ -80,7 +80,7 @@ async function AdminDashboardContent() {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <SectionHeading title="Studio Overview" />
+        <SectionHeading title="Studio Overview" as="h1" />
         <Link
           href="/admin/products/new"
           className={`${getButtonClasses({ variant: "solid", size: "sm" })} gap-2`}

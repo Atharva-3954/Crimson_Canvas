@@ -10,6 +10,7 @@ import type { RawSearchParams } from "@/types/shop";
 export const metadata: Metadata = {
   title: "Sign Up | Crimson Canvas",
   description: "Create a Crimson Canvas customer account.",
+  robots: { index: false, follow: false },
 };
 
 interface SignupPageProps {

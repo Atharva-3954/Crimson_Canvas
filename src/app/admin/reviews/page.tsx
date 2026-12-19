@@ -37,7 +37,7 @@ async function AdminReviewsContent({ searchParams }: AdminReviewsPageProps) {
 
   return (
     <div className="space-y-6">
-      <SectionHeading title="Collector Reviews" />
+      <SectionHeading title="Collector Reviews" as="h1" />
       <AdminReviewsList data={result.data} />
     </div>
   );

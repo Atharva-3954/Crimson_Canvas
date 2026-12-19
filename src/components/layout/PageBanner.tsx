@@ -44,7 +44,7 @@ export function PageBanner({ title, subtitle, breadcrumbs }: PageBannerProps) {
                   ) : (
                     <span
                       aria-current={isLast ? "page" : undefined}
-                      className={isLast ? "text-brand" : undefined}
+                      className={isLast ? "text-brand-on-dark" : undefined}
                     >
                       {crumb.label}
                     </span>

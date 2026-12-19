@@ -359,7 +359,7 @@ export function CartView() {
                 </Link>
 
                 <div className="min-w-0 flex-1 space-y-1">
-                  <p className="font-heading text-xs uppercase tracking-widest text-brand">
+                  <p className="font-heading text-xs uppercase tracking-widest text-brand-text">
                     {item.category}
                   </p>
                   <Link
@@ -373,7 +373,7 @@ export function CartView() {
                     {item.stock} in stock
                   </p>
                   {item.quantityClamped ? (
-                    <p className="text-xs font-medium text-brand">
+                    <p className="text-xs font-medium text-brand-text">
                       Quantity adjusted to available stock ({item.stock}).
                     </p>
                   ) : null}
@@ -392,7 +392,7 @@ export function CartView() {
                         )
                       }
                       aria-label={`Decrease quantity of ${item.title}`}
-                      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Minus className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -413,7 +413,7 @@ export function CartView() {
                         )
                       }
                       aria-label={`Increase quantity of ${item.title}`}
-                      className="inline-flex h-9 w-9 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <Plus className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -427,7 +427,7 @@ export function CartView() {
                       type="button"
                       onClick={() => removeItem(item.productId)}
                       aria-label={`Remove ${item.title} from cart`}
-                      className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium uppercase tracking-wider text-ink/65 transition-colors hover:text-brand"
+                      className="inline-flex min-h-11 cursor-pointer items-center gap-1 px-2 text-xs font-medium uppercase tracking-wider text-ink/70 transition-colors hover:text-brand-text"
                     >
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                       <span>Remove</span>

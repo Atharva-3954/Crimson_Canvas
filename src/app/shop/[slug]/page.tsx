@@ -11,6 +11,7 @@ import { ProductReviewsSection } from "@/components/shop/ProductReviewsSection";
 import { getButtonClasses } from "@/components/ui/Button";
 import { formatPriceInr } from "@/lib/format";
 import { getActiveProductBySlug } from "@/lib/products";
+import { getSiteUrl } from "@/lib/seo";
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -97,9 +98,46 @@ async function ProductDetailContent({ params }: ProductPageProps) {
   }
 
   const isInStock = product.stock > 0;
+  const siteUrl = getSiteUrl();
+  const wholeRupees = Math.floor(product.price_paise / 100);
+  const paisePart = String(product.price_paise % 100).padStart(2, "0");
+  const productImageUrl =
+    product.image_path.startsWith("http") || !siteUrl
+      ? product.image_path
+      : `${siteUrl}${product.image_path}`;
+
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.title,
+    description: product.description,
+    category: product.category,
+    image: productImageUrl,
+    ...(siteUrl
+      ? { url: `${siteUrl}/shop/${encodeURIComponent(product.slug)}` }
+      : {}),
+    brand: {
+      "@type": "Brand",
+      name: "Crimson Canvas",
+    },
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "INR",
+      price: `${wholeRupees}.${paisePart}`,
+      availability: isInStock
+        ? "https://schema.org/InStock"
+        : "https://schema.org/OutOfStock",
+    },
+  };
+
+  const safeJsonLd = JSON.stringify(productJsonLd).replace(/</g, "\\u003c");
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd }}
+      />
       <PageBanner
         title={product.title}
         subtitle={`${product.category} · ${formatPriceInr(product.price_paise)}`}

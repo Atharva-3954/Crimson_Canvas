@@ -30,7 +30,7 @@ async function NewProductContent() {
           <span>Back to Products</span>
         </Link>
         <div className="mt-3">
-          <SectionHeading title="Add New Painting" />
+          <SectionHeading title="Add New Painting" as="h1" />
         </div>
       </div>
 
