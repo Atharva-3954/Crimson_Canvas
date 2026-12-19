@@ -39,7 +39,8 @@ export function ProductActions({
     wishlistHydrated && wishlistOwnerSynced && wishlistIds.includes(productId);
 
   const isOutOfStock = stock <= 0;
-  const isAtStockCap = !isOutOfStock && inCartQty >= stock;
+  const maxAllowedQty = Math.min(stock, 10);
+  const isAtStockCap = !isOutOfStock && inCartQty >= maxAllowedQty;
 
   let cartLabel = "Add to Cart";
   if (isOutOfStock) {

@@ -172,6 +172,15 @@ export async function POST(request: Request) {
     const rpcResult = rpcRaw as ConfirmRpcResult;
 
     if (rpcResult.ok) {
+      const { error: clearCartError } = await admin
+        .from("cart_items")
+        .delete()
+        .eq("user_id", user.id);
+
+      if (clearCartError) {
+        console.error("[checkout-confirm] Saved cart cleanup warning.");
+      }
+
       return NextResponse.json<ConfirmPaymentResponse>({
         ok: true,
         paid: true,

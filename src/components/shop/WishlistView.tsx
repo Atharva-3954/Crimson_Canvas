@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AlertCircle, Heart, RefreshCw, ShoppingBag, Trash2 } from "lucide-react";
+import { ListSyncNotice } from "@/components/shop/ListSyncNotice";
 import { Button, getButtonClasses } from "@/components/ui/Button";
 import { formatPriceInr } from "@/lib/format";
 import { useCartStore } from "@/lib/store/useCartStore";
@@ -125,18 +126,21 @@ export function WishlistView() {
 
   if (productIds.length === 0) {
     return (
-      <div className="border border-ink/10 bg-paper px-6 py-14 text-center">
-        <Heart aria-hidden="true" className="mx-auto h-10 w-10 text-ink/40" />
-        <h2 className="mt-4 font-heading text-2xl font-bold uppercase tracking-wide text-ink">
-          Your Wishlist is Empty
-        </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink/75">
-          Tap the heart icon on any painting to save favourites for later.
-        </p>
-        <div className="mt-6">
-          <Link href="/shop" className={getButtonClasses({ variant: "solid" })}>
-            Browse Paintings
-          </Link>
+      <div className="space-y-6">
+        <ListSyncNotice scope="both" />
+        <div className="border border-ink/10 bg-paper px-6 py-14 text-center">
+          <Heart aria-hidden="true" className="mx-auto h-10 w-10 text-ink/40" />
+          <h2 className="mt-4 font-heading text-2xl font-bold uppercase tracking-wide text-ink">
+            Your Wishlist is Empty
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink/75">
+            Tap the heart icon on any painting to save favourites for later.
+          </p>
+          <div className="mt-6">
+            <Link href="/shop" className={getButtonClasses({ variant: "solid" })}>
+              Browse Paintings
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -181,6 +185,7 @@ export function WishlistView() {
 
   return (
     <div className="space-y-6">
+      <ListSyncNotice scope="both" />
       {unavailableIds.length > 0 ? (
         <div
           role="status"

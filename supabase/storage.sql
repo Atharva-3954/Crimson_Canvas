@@ -13,7 +13,7 @@ on conflict (id) do update
 set
   public = excluded.public,
   file_size_limit = excluded.file_size_limit,
-  allowed_mime_types = excluded.allowed_mime_types;
+  allowed_mime_types = excluded.allowed_mime_types;   
 
 -- Public read-only access for uploaded product images.
 -- No INSERT, UPDATE, or DELETE policies exist for anon or authenticated users;

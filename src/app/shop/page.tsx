@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ListSyncNotice } from "@/components/shop/ListSyncNotice";
 import {
   ShopCatalog,
   ShopCatalogSkeleton,
@@ -28,6 +29,7 @@ export default function ShopPage({ searchParams }: ShopPageProps) {
 
       <section className="bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <ListSyncNotice scope="both" className="mb-6" />
           <Suspense fallback={<ShopCatalogSkeleton />}>
             <ShopCatalog searchParams={searchParams} />
           </Suspense>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertCircle, ArrowLeft } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
+import { ListSyncNotice } from "@/components/shop/ListSyncNotice";
 import { ProductActions } from "@/components/shop/ProductActions";
 import { getButtonClasses } from "@/components/ui/Button";
 import { formatPriceInr } from "@/lib/format";
@@ -198,6 +199,8 @@ async function ProductDetailContent({ params }: ProductPageProps) {
                 productTitle={product.title}
                 stock={product.stock}
               />
+
+              <ListSyncNotice scope="both" />
             </div>
           </div>
         </div>

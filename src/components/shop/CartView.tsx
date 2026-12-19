@@ -12,6 +12,7 @@ import {
   Tag,
   Trash2,
 } from "lucide-react";
+import { ListSyncNotice } from "@/components/shop/ListSyncNotice";
 import { Button, getButtonClasses } from "@/components/ui/Button";
 import { formatPriceInr } from "@/lib/format";
 import { FREE_SHIPPING_THRESHOLD_PAISE } from "@/lib/pricing";
@@ -207,21 +208,24 @@ export function CartView() {
 
   if (items.length === 0) {
     return (
-      <div className="border border-ink/10 bg-paper px-6 py-14 text-center">
-        <ShoppingBag
-          aria-hidden="true"
-          className="mx-auto h-10 w-10 text-ink/40"
-        />
-        <h2 className="mt-4 font-heading text-2xl font-bold uppercase tracking-wide text-ink">
-          Your Cart is Empty
-        </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm text-ink/75">
-          Explore our available paintings to add original artwork to your cart.
-        </p>
-        <div className="mt-6">
-          <Link href="/shop" className={getButtonClasses({ variant: "solid" })}>
-            Browse Paintings
-          </Link>
+      <div className="space-y-6">
+        <ListSyncNotice scope="cart" />
+        <div className="border border-ink/10 bg-paper px-6 py-14 text-center">
+          <ShoppingBag
+            aria-hidden="true"
+            className="mx-auto h-10 w-10 text-ink/40"
+          />
+          <h2 className="mt-4 font-heading text-2xl font-bold uppercase tracking-wide text-ink">
+            Your Cart is Empty
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-ink/75">
+            Explore our available paintings to add original artwork to your cart.
+          </p>
+          <div className="mt-6">
+            <Link href="/shop" className={getButtonClasses({ variant: "solid" })}>
+              Browse Paintings
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -327,12 +331,14 @@ export function CartView() {
         </div>
       ) : null}
 
+      <ListSyncNotice scope="cart" />
+
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         {/* Line items */}
         <div className="space-y-4 lg:col-span-8">
           {lineItems.map((item) => {
             const canDecrement = item.quantity > 1;
-            const canIncrement = item.quantity < item.stock;
+            const canIncrement = item.quantity < Math.min(item.stock, 10);
 
             return (
               <article
